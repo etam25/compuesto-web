@@ -1,6 +1,6 @@
 baseURL = 'http://hugo-quickstart-template.netlify.com'
 languageCode = 'en-us'
-title = 'Netlify + Hugo Quickstart'
+title = 'Compuesto Mobile Application'
 theme = 'netlify-basic'
 [taxonomies]
   content = "content"
