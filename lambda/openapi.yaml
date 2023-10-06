@@ -1,0 +1,188 @@
+swagger: "2.0"
+info:
+  version: 1.0.0
+  title: Compuesto API
+  license:
+    name: All the Proprietary things
+consumes:
+  - application/json
+produces:
+  - application/json
+paths:
+  # /test:
+  #   get:
+  #     operationId: test
+  #     Summary: It's a test
+  #     x-swagger-router-controller: Strava
+
+  #     responses:
+  #       200:
+  #         description: it works
+  /webhooks:
+    get:
+      operationId: getWebhooks
+      Summary: Returns a list of all registered webhooks
+      x-swagger-router-controller: Strava
+      tags:
+        - Strava Subscriptions
+      responses:
+        200:
+          description: subscription information
+          schema:
+            $ref: "#/definitions/WebhookStatus"
+    post:
+      operationId: enableSubscriptionsForClient
+      summary: Registers the host for callbacks from Strava
+      x-swagger-router-controller: Strava
+      tags:
+        - Strava Subscriptions
+      parameters: []
+
+      responses:
+        200:
+          description: subscription information
+          schema:
+            $ref: "#/definitions/WebhookCreationResponse"
+        400:
+          description: bad request
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              errors:
+                type: array
+                items:
+                  type: object
+                  additionalProperties: true
+  /notifications:
+    post:
+      operationId: subscriptionRequest
+      summary: Registers a device to receive APNS messages
+      x-swagger-router-controller: Strava
+      tags:
+        - Strava Subscriptions
+      parameters:
+        - name: body
+          in: body
+          description: the activity webhook
+          schema:
+            $ref: "#/definitions/SubscriptionRequest"
+      responses:
+        200:
+          description: subscription information
+          schema:
+            $ref: "#/definitions/SubscriptionResponse"
+        400:
+          description: bad request
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              errors:
+                type: array
+                items:
+                  type: object
+                  additionalProperties: true
+
+  /stravaWebhook:
+    get:
+      summary: Responds to strava challenge request
+      operationId: stravaChallenge
+      x-swagger-router-controller: Strava
+      tags:
+        - Strava Subscriptions
+      parameters:
+        - name: hub.mode
+          type: string
+          in: query
+          description: the Strava challenge mode. Always will be "subscribe".
+          required: true
+        - name: hub.challenge
+          type: string
+          in: query
+          description: Random string the callback address must echo back to verify its existence.
+          required: true
+        - name: hub.verify_token
+          type: string
+          in: query
+          description: This will be set to whatever verify_token is passed in with the initial subscription request, and it enables application owners to know that they are receiving the correct response from Strava's subscription service.
+          required: true
+      responses:
+        200:
+          description: it works
+    post:
+      operationId: receiveActivityEvent
+      summary: callback to be invoked by Strava API
+      x-swagger-router-controller: Strava
+      tags:
+        - Strava Subscriptions
+      parameters:
+        - name: body
+          in: body
+          description: the activity webhook
+          schema:
+            $ref: "#/definitions/ActivityEvent"
+      responses:
+        200:
+          description: it works
+definitions:
+  WebhookCreationResponse:
+    type: object
+    required: [message]
+    properties:
+      message:
+        type: string
+  ActivityEvent:
+    type: object
+    properties:
+      object_type:
+        type: string
+        description: Always either "activity" or "athlete."
+      object_id:
+        type: integer
+        format: int64
+        description: For activity events, the activity's ID. For athlete events, the athlete's ID.
+      aspect_type:
+        type: string
+        description: Always "create," "update," or "delete."
+      updates:
+        type: string
+        description: 'For activity update events, keys can contain "title," "type," and "private," which is always "true" (activity visibility set to Only You) or "false" (activity visibility set to Followers Only or Everyone). For app deauthorization events, there is always an "authorized" : "false" key-value pair.'
+      owner_id:
+        type: integer
+        format: int64
+        description: The athlete's ID.
+      subscription_id:
+        type: integer
+        format: int64
+        description: The push subscription ID that is receiving this event.
+      event_time:
+        type: integer
+        format: int64
+        description: The time that the event occurred.
+  SubscriptionRequest:
+    type: object
+    required:
+      - deviceToken
+      - athleteId
+      - environment
+      - applicationVersion
+    properties:
+      athleteId:
+        type: integer
+        format: int64
+      deviceToken:
+        type: string
+      environment:
+        type: string
+        enum: [ development, production ]
+      applicationVersion:
+        type: string
+  SubscriptionResponse:
+      type: object
+      properties:
+        subscriptionId:
+          type: integer
+          format: int64
