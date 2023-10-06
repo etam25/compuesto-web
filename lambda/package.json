@@ -1,0 +1,25 @@
+{
+  "name": "simple",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "npm i && netlify-lambda build . -c webpack.conf.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "apn": "^2.2.0",
+    "mongodb": "^4.1.0",
+    "saslprep": "^1.0.3",
+    "swagger-client": "3.8.6",
+    "swambda": "^0.0.11"
+  },
+  "devDependencies": {
+    "yaml-loader": "^0.8.0"
+  },
+  "resolutions": {
+    "colors": "1.4.0"
+  }
+}

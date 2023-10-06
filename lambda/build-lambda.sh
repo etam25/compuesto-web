@@ -1,0 +1,1 @@
+netlify functions:build --src .
