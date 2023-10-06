@@ -14,7 +14,7 @@
     "mongodb": "^4.1.0",
     "saslprep": "^1.0.3",
     "swagger-client": "3.8.6",
-    "swambda": "^0.0.11"
+    "swambda": "^0.0.12"
   },
   "devDependencies": {
     "yaml-loader": "^0.8.0"

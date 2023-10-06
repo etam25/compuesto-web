@@ -1,1 +1,1 @@
-netlify functions:build --src .
+netlify-lambda build . -c webpack.conf.js  
