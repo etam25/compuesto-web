@@ -9,15 +9,6 @@ consumes:
 produces:
   - application/json
 paths:
-  # /test:
-  #   get:
-  #     operationId: test
-  #     Summary: It's a test
-  #     x-swagger-router-controller: Strava
-
-  #     responses:
-  #       200:
-  #         description: it works
   /webhooks:
     get:
       operationId: getWebhooks
