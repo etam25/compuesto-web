@@ -29,7 +29,8 @@ var apnProvider = new apn.Provider(apnOptions);
 const mongoClient = new MongoClient(mongoDbConnectUri);
 const clientPromise = mongoClient.connect();
 
-var response = (status, entity) => {
+
+var respondTo = (status, entity) => {
     return new Promise((resolve, _) => {
         respondWith(resolve, status, entity);
     })
@@ -42,9 +43,18 @@ exports.stravaChallenge = async (args) => {
     const challenge = args["hub.challenge"];
     const verifyToken = args["hub.verify_token"];
 
+    console.log(mode, challenge, verifyToken);
+
+    if (typeof mode === "undefined" || typeof challenge === "undefined" || typeof verifyToken === "undefined") {
+        return respondTo(400, {
+            message: "invalid arguments"
+        });
+    }
+
     if (verifyToken !== stravaCallbackChallenge) {
-        respondWith(resolve, 400, "invalid challenge");
-        return;
+        return respondTo(400, {
+            message: "invalid challenge"
+        });
     }
 
     console.log(mode, challenge, verifyToken)
@@ -53,7 +63,7 @@ exports.stravaChallenge = async (args) => {
         "hub.challenge": challenge
     }
     console.log(responseBody);
-    return response(200, responseBody);
+    return respondTo(200, responseBody);
 }
 
 
@@ -64,7 +74,7 @@ exports.receiveActivityEvent = async (args) => {
     let objectType = body.object_type;
 
     if (typeof objectType === "undefined" || objectType !== "activity") {
-        return response(404, {
+        return respondTo(404, {
             message: "Wrong object type"
         })    
     }
@@ -97,13 +107,13 @@ exports.receiveActivityEvent = async (args) => {
             console.log(`deleted invalid token ${invalidToken}`)
         }
 
-        return response(200, {
+        return respondTo(200, {
             message: "Pushes received"
         });
     }
     catch (e) {
         console.log(e)
-        return response(500, {
+        return respondTo(500, {
         message: "Something went wrong"
         })
     }
@@ -279,7 +289,7 @@ exports.subscriptionRequest = async (args) => {
 
     console.log(`created notification record with id ${insertionResult.insertedId} successfully`);
     console.log("device has been registered");
-    return response(200, {
+    return respondTo(200, {
         message: "device registered"
     });
 }

@@ -20,7 +20,7 @@ exports.handler = (event, context, callback) => {
             const swagger = require("./openapi.yaml").default;
 
             // set the route path
-            return new Swambda("/.netlify/functions/main")
+            return new Swambda("/api/v1")
                 .cors()
                 .preProcessor(preProcessor)
                 .postProcessor(postProcessor)
