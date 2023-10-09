@@ -2026,7 +2026,7 @@ module.exports = {
  * Copyright (c) 2010-2018 Digital Bazaar, Inc.
  */
 var forge = __webpack_require__(3);
-var baseN = __webpack_require__(637);
+var baseN = __webpack_require__(638);
 
 /* Utilities API */
 var util = module.exports = forge.util = forge.util || {};
@@ -16146,30 +16146,30 @@ function buildCurrentOp(bulkOp) {
  */
 module.exports = __webpack_require__(3);
 __webpack_require__(48);
-__webpack_require__(638);
+__webpack_require__(639);
 __webpack_require__(31);
 __webpack_require__(174);
 __webpack_require__(285);
 __webpack_require__(109);
-__webpack_require__(640);
-__webpack_require__(78);
 __webpack_require__(641);
-__webpack_require__(287);
+__webpack_require__(78);
 __webpack_require__(642);
+__webpack_require__(287);
+__webpack_require__(643);
 __webpack_require__(284);
 __webpack_require__(176);
 __webpack_require__(60);
 __webpack_require__(280);
 __webpack_require__(282);
-__webpack_require__(643);
+__webpack_require__(644);
 __webpack_require__(275);
 __webpack_require__(281);
 __webpack_require__(278);
 __webpack_require__(178);
 __webpack_require__(22);
 __webpack_require__(279);
-__webpack_require__(644);
 __webpack_require__(645);
+__webpack_require__(646);
 __webpack_require__(274);
 __webpack_require__(4);
 
@@ -27767,7 +27767,7 @@ __webpack_require__(48);
 __webpack_require__(31);
 __webpack_require__(109);
 __webpack_require__(32);
-__webpack_require__(639);
+__webpack_require__(640);
 __webpack_require__(49);
 __webpack_require__(60);
 __webpack_require__(178);
@@ -31205,11 +31205,11 @@ module.exports = APNKey;
  * verror.js: richer JavaScript errors
  */
 
-var mod_assertplus = __webpack_require__(671);
+var mod_assertplus = __webpack_require__(672);
 var mod_util = __webpack_require__(13);
 
-var mod_extsprintf = __webpack_require__(672);
-var mod_isError = __webpack_require__(673).isError;
+var mod_extsprintf = __webpack_require__(673);
+var mod_isError = __webpack_require__(674).isError;
 var sprintf = mod_extsprintf.sprintf;
 
 /*
@@ -55278,7 +55278,7 @@ forge.log.consoleLogger = sConsoleLogger;
 
 
 const APNKey = __webpack_require__(179);
-const oids = __webpack_require__(646);
+const oids = __webpack_require__(647);
 
 function APNCertificate(cert) {
   if(!cert.publicKey || !cert.validity || !cert.subject) {
@@ -55317,8 +55317,8 @@ module.exports = APNCertificate;
 /***/ (function(module, exports, __webpack_require__) {
 
 /*global exports*/
-var SignStream = __webpack_require__(657);
-var VerifyStream = __webpack_require__(661);
+var SignStream = __webpack_require__(658);
+var VerifyStream = __webpack_require__(662);
 
 var ALGORITHMS = [
   'HS256', 'HS384', 'HS512',
@@ -55405,10 +55405,10 @@ module.exports = DataStream;
 /* 291 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var bufferEqual = __webpack_require__(658);
+var bufferEqual = __webpack_require__(659);
 var Buffer = __webpack_require__(80).Buffer;
 var crypto = __webpack_require__(30);
-var formatEcdsa = __webpack_require__(659);
+var formatEcdsa = __webpack_require__(660);
 var util = __webpack_require__(13);
 
 var MSG_INVALID_ALGORITHM = '"%s" is not a valid algorithm.\n  Supported algorithms are:\n  "HS256", "HS384", "HS512", "RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512" and "none".'
@@ -56072,7 +56072,7 @@ exports.handler = (event, context, callback) => {
     // not in cache, need to create
 
     // load OpenAPI document via webpack yml-loader
-    const swagger = __webpack_require__(687).default;
+    const swagger = __webpack_require__(688).default;
 
     // set the route path
     return new Swambda("/api/v1").cors().preProcessor(preProcessor).postProcessor(postProcessor).controllerMap(controllerMap).load(swagger).then(router => {
@@ -89028,6 +89028,11 @@ var apnOptions = {
 var apnProvider = new apn.Provider(apnOptions);
 const mongoClient = new MongoClient(mongoDbConnectUri);
 const clientPromise = mongoClient.connect();
+var respondTo = (status, entity) => {
+  return new Promise((resolve, _) => {
+    respondWith(resolve, status, entity);
+  });
+};
 
 // responds to the Strava callback challenge
 exports.stravaChallenge = async args => {
@@ -89035,9 +89040,16 @@ exports.stravaChallenge = async args => {
   const mode = args["hub.mode"];
   const challenge = args["hub.challenge"];
   const verifyToken = args["hub.verify_token"];
+  console.log(mode, challenge, verifyToken);
+  if (typeof mode === "undefined" || typeof challenge === "undefined" || typeof verifyToken === "undefined") {
+    return respondTo(400, {
+      message: "invalid arguments"
+    });
+  }
   if (verifyToken !== stravaCallbackChallenge) {
-    respondWith(resolve, 400, "invalid challenge");
-    return;
+    return respondTo(400, {
+      message: "invalid challenge"
+    });
   }
   console.log(mode, challenge, verifyToken);
   const responseBody = {
@@ -95909,11 +95921,11 @@ function checkAborted(stream, callback) {
 
 const debug = __webpack_require__(628)("apn");
 
-const credentials = __webpack_require__(633)({
+const credentials = __webpack_require__(634)({
   logger: debug
 });
 
-const config = __webpack_require__(675)({
+const config = __webpack_require__(676)({
   logger: debug,
   prepareCertificate: credentials.certificate,
   prepareToken: credentials.token,
@@ -95923,39 +95935,39 @@ const config = __webpack_require__(675)({
 const tls = __webpack_require__(263);
 const http = __webpack_require__(72);
 
-const framer     = __webpack_require__(676);
-const compressor = __webpack_require__(677);
+const framer     = __webpack_require__(677);
+const compressor = __webpack_require__(678);
 
 const protocol = {
   Serializer:   framer.Serializer,
   Deserializer: framer.Deserializer,
   Compressor:   compressor.Compressor,
   Decompressor: compressor.Decompressor,
-  Connection:   __webpack_require__(678).Connection,
+  Connection:   __webpack_require__(679).Connection,
 };
 
-const Endpoint = __webpack_require__(680)({
+const Endpoint = __webpack_require__(681)({
   tls,
   http,
   protocol,
 });
 
-const EndpointManager = __webpack_require__(681)({
+const EndpointManager = __webpack_require__(682)({
   Endpoint,
 });
 
-const Client = __webpack_require__(682)({
+const Client = __webpack_require__(683)({
   config,
   EndpointManager,
 });
 
-const Provider = __webpack_require__(683)({
+const Provider = __webpack_require__(684)({
   Client,
 });
 
-const Notification = __webpack_require__(684);
+const Notification = __webpack_require__(685);
 
-const token = __webpack_require__(686);
+const token = __webpack_require__(687);
 
 module.exports = {
   Provider,
@@ -96371,7 +96383,7 @@ exports.colors = [6, 2, 3, 4, 5, 1];
 try {
   // Optional dependency (as in, doesn't need to be installed, NOT like optionalDependencies in package.json)
   // eslint-disable-next-line import/no-extraneous-dependencies
-  var supportsColor = __webpack_require__(!(function webpackMissingModule() { var e = new Error("Cannot find module 'supports-color'"); e.code = 'MODULE_NOT_FOUND'; throw e; }()));
+  var supportsColor = __webpack_require__(633);
 
   if (supportsColor && (supportsColor.stderr || supportsColor).level >= 2) {
     exports.colors = [20, 21, 26, 27, 32, 33, 38, 39, 40, 41, 42, 43, 44, 45, 56, 57, 62, 63, 68, 69, 74, 75, 76, 77, 78, 79, 80, 81, 92, 93, 98, 99, 112, 113, 128, 129, 134, 135, 148, 149, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 178, 179, 184, 185, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 214, 215, 220, 221];
@@ -96534,39 +96546,96 @@ module.exports = require("tty");
 
 "use strict";
 
+var argv = process.argv;
+
+var terminator = argv.indexOf('--');
+var hasFlag = function (flag) {
+	flag = '--' + flag;
+	var pos = argv.indexOf(flag);
+	return pos !== -1 && (terminator !== -1 ? pos < terminator : true);
+};
+
+module.exports = (function () {
+	if ('FORCE_COLOR' in process.env) {
+		return true;
+	}
+
+	if (hasFlag('no-color') ||
+		hasFlag('no-colors') ||
+		hasFlag('color=false')) {
+		return false;
+	}
+
+	if (hasFlag('color') ||
+		hasFlag('colors') ||
+		hasFlag('color=true') ||
+		hasFlag('color=always')) {
+		return true;
+	}
+
+	if (process.stdout && !process.stdout.isTTY) {
+		return false;
+	}
+
+	if (process.platform === 'win32') {
+		return true;
+	}
+
+	if ('COLORTERM' in process.env) {
+		return true;
+	}
+
+	if (process.env.TERM === 'dumb') {
+		return false;
+	}
+
+	if (/^screen|^xterm|^vt100|color|ansi|cygwin|linux/i.test(process.env.TERM)) {
+		return true;
+	}
+
+	return false;
+})();
+
+
+/***/ }),
+/* 634 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
 
 module.exports = function (dependencies) {
   const logger = dependencies.logger;
 
-  const resolve = __webpack_require__(634);
+  const resolve = __webpack_require__(635);
 
-  const parseCertificate = __webpack_require__(635)({
-    parsePkcs12:  __webpack_require__(636),
-    parsePemKey:  __webpack_require__(647),
-    parsePemCert: __webpack_require__(648),
+  const parseCertificate = __webpack_require__(636)({
+    parsePkcs12:  __webpack_require__(637),
+    parsePemKey:  __webpack_require__(648),
+    parsePemCert: __webpack_require__(649),
   });
 
-  const loadCertificate = __webpack_require__(649)({
+  const loadCertificate = __webpack_require__(650)({
     resolve
   });
 
-  const prepareCertificate = __webpack_require__(650)({
+  const prepareCertificate = __webpack_require__(651)({
     load: loadCertificate,
     parse: parseCertificate,
-    validate: __webpack_require__(651),
+    validate: __webpack_require__(652),
     logger: logger,
   });
 
-    const sign = __webpack_require__(652);
-    const decode = __webpack_require__(669);
+    const sign = __webpack_require__(653);
+    const decode = __webpack_require__(670);
 
-  const prepareToken = __webpack_require__(670)({
+  const prepareToken = __webpack_require__(671)({
     sign,
     resolve,
     decode
   });
 
-  const prepareCA = __webpack_require__(674)({
+  const prepareCA = __webpack_require__(675)({
     resolve,
   });
 
@@ -96579,7 +96648,7 @@ module.exports = function (dependencies) {
 
 
 /***/ }),
-/* 634 */
+/* 635 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -96606,7 +96675,7 @@ module.exports = resolveCredential;
 
 
 /***/ }),
-/* 635 */
+/* 636 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -96636,7 +96705,7 @@ module.exports = function (dependencies) {
 
 
 /***/ }),
-/* 636 */
+/* 637 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -96702,7 +96771,7 @@ module.exports = apnCredentialsFromPkcs12;
 
 
 /***/ }),
-/* 637 */
+/* 638 */
 /***/ (function(module, exports) {
 
 /**
@@ -96894,7 +96963,7 @@ function _encodeWithByteBuffer(input, alphabet) {
 
 
 /***/ }),
-/* 638 */
+/* 639 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /**
@@ -97184,7 +97253,7 @@ function compareMacs(key, mac1, mac2) {
 
 
 /***/ }),
-/* 639 */
+/* 640 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /**
@@ -97202,7 +97271,7 @@ forge.mgf.mgf1 = forge.mgf1;
 
 
 /***/ }),
-/* 640 */
+/* 641 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /**
@@ -98204,7 +98273,7 @@ function M(o, a, b) {
 
 
 /***/ }),
-/* 641 */
+/* 642 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /**
@@ -98378,7 +98447,7 @@ function _createKDF(kdf, md, counterStart, digestLength) {
 
 
 /***/ }),
-/* 642 */
+/* 643 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /**
@@ -98397,7 +98466,7 @@ __webpack_require__(286);
 
 
 /***/ }),
-/* 643 */
+/* 644 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /**
@@ -99660,7 +99729,7 @@ function _decryptContent(msg) {
 
 
 /***/ }),
-/* 644 */
+/* 645 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /**
@@ -99902,7 +99971,7 @@ function _sha1() {
 
 
 /***/ }),
-/* 645 */
+/* 646 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /**
@@ -100633,7 +100702,7 @@ forge.task.createCondition = function() {
 
 
 /***/ }),
-/* 646 */
+/* 647 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -100648,7 +100717,7 @@ module.exports = oids;
 
 
 /***/ }),
-/* 647 */
+/* 648 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -100715,7 +100784,7 @@ module.exports = apnKeyFromPem;
 
 
 /***/ }),
-/* 648 */
+/* 649 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -100757,7 +100826,7 @@ module.exports = apnCertificateFromPem;
 
 
 /***/ }),
-/* 649 */
+/* 650 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -100785,7 +100854,7 @@ module.exports = function(dependencies) {
 
 
 /***/ }),
-/* 650 */
+/* 651 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -100817,7 +100886,7 @@ module.exports = function(dependencies) {
 
 
 /***/ }),
-/* 651 */
+/* 652 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -100848,19 +100917,19 @@ module.exports = validateCredentials;
 
 
 /***/ }),
-/* 652 */
+/* 653 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var timespan = __webpack_require__(653);
-var PS_SUPPORTED = __webpack_require__(655);
+var timespan = __webpack_require__(654);
+var PS_SUPPORTED = __webpack_require__(656);
 var jws = __webpack_require__(289);
-var includes = __webpack_require__(662);
-var isBoolean = __webpack_require__(663);
-var isInteger = __webpack_require__(664);
-var isNumber = __webpack_require__(665);
-var isPlainObject = __webpack_require__(666);
-var isString = __webpack_require__(667);
-var once = __webpack_require__(668);
+var includes = __webpack_require__(663);
+var isBoolean = __webpack_require__(664);
+var isInteger = __webpack_require__(665);
+var isNumber = __webpack_require__(666);
+var isPlainObject = __webpack_require__(667);
+var isString = __webpack_require__(668);
+var once = __webpack_require__(669);
 
 var SUPPORTED_ALGS = ['RS256', 'RS384', 'RS512', 'ES256', 'ES384', 'ES512', 'HS256', 'HS384', 'HS512', 'none']
 if (PS_SUPPORTED) {
@@ -101060,10 +101129,10 @@ module.exports = function (payload, secretOrPrivateKey, options, callback) {
 
 
 /***/ }),
-/* 653 */
+/* 654 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var ms = __webpack_require__(654);
+var ms = __webpack_require__(655);
 
 module.exports = function (time, iat) {
   var timestamp = iat || Math.floor(Date.now() / 1000);
@@ -101083,7 +101152,7 @@ module.exports = function (time, iat) {
 };
 
 /***/ }),
-/* 654 */
+/* 655 */
 /***/ (function(module, exports) {
 
 /**
@@ -101251,16 +101320,16 @@ function plural(ms, msAbs, n, name) {
 
 
 /***/ }),
-/* 655 */
+/* 656 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var semver = __webpack_require__(656);
+var semver = __webpack_require__(657);
 
 module.exports = semver.satisfies(process.version, '^6.12.0 || >=8.0.0');
 
 
 /***/ }),
-/* 656 */
+/* 657 */
 /***/ (function(module, exports) {
 
 exports = module.exports = SemVer
@@ -102791,7 +102860,7 @@ function coerce (version) {
 
 
 /***/ }),
-/* 657 */
+/* 658 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /*global module*/
@@ -102875,7 +102944,7 @@ module.exports = SignStream;
 
 
 /***/ }),
-/* 658 */
+/* 659 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -102923,7 +102992,7 @@ bufferEq.restore = function() {
 
 
 /***/ }),
-/* 659 */
+/* 660 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -102931,7 +103000,7 @@ bufferEq.restore = function() {
 
 var Buffer = __webpack_require__(80).Buffer;
 
-var getParamBytesForAlg = __webpack_require__(660);
+var getParamBytesForAlg = __webpack_require__(661);
 
 var MAX_OCTET = 0x80,
 	CLASS_UNIVERSAL = 0,
@@ -103117,7 +103186,7 @@ module.exports = {
 
 
 /***/ }),
-/* 660 */
+/* 661 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -103147,7 +103216,7 @@ module.exports = getParamBytesForAlg;
 
 
 /***/ }),
-/* 661 */
+/* 662 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /*global module*/
@@ -103273,7 +103342,7 @@ module.exports = VerifyStream;
 
 
 /***/ }),
-/* 662 */
+/* 663 */
 /***/ (function(module, exports) {
 
 /**
@@ -104024,7 +104093,7 @@ module.exports = includes;
 
 
 /***/ }),
-/* 663 */
+/* 664 */
 /***/ (function(module, exports) {
 
 /**
@@ -104100,7 +104169,7 @@ module.exports = isBoolean;
 
 
 /***/ }),
-/* 664 */
+/* 665 */
 /***/ (function(module, exports) {
 
 /**
@@ -104371,7 +104440,7 @@ module.exports = isInteger;
 
 
 /***/ }),
-/* 665 */
+/* 666 */
 /***/ (function(module, exports) {
 
 /**
@@ -104456,7 +104525,7 @@ module.exports = isNumber;
 
 
 /***/ }),
-/* 666 */
+/* 667 */
 /***/ (function(module, exports) {
 
 /**
@@ -104601,7 +104670,7 @@ module.exports = isPlainObject;
 
 
 /***/ }),
-/* 667 */
+/* 668 */
 /***/ (function(module, exports) {
 
 /**
@@ -104702,7 +104771,7 @@ module.exports = isString;
 
 
 /***/ }),
-/* 668 */
+/* 669 */
 /***/ (function(module, exports) {
 
 /**
@@ -105002,7 +105071,7 @@ module.exports = once;
 
 
 /***/ }),
-/* 669 */
+/* 670 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var jws = __webpack_require__(289);
@@ -105038,7 +105107,7 @@ module.exports = function (jwt, options) {
 
 
 /***/ }),
-/* 670 */
+/* 671 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -105095,7 +105164,7 @@ module.exports = function (dependencies) {
 
 
 /***/ }),
-/* 671 */
+/* 672 */
 /***/ (function(module, exports, __webpack_require__) {
 
 // Copyright (c) 2012, Mark Cavage. All rights reserved.
@@ -105312,7 +105381,7 @@ module.exports = _setExports(process.env.NODE_NDEBUG);
 
 
 /***/ }),
-/* 672 */
+/* 673 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /*
@@ -105543,7 +105612,7 @@ function dumpException(ex)
 
 
 /***/ }),
-/* 673 */
+/* 674 */
 /***/ (function(module, exports) {
 
 // Copyright Joyent, Inc. and other Node contributors.
@@ -105656,7 +105725,7 @@ function objectToString(o) {
 
 
 /***/ }),
-/* 674 */
+/* 675 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -105687,7 +105756,7 @@ module.exports = function(dependencies) {
 
 
 /***/ }),
-/* 675 */
+/* 676 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -105803,7 +105872,7 @@ function configureAddress(options) {
 
 
 /***/ }),
-/* 676 */
+/* 677 */
 /***/ (function(module, exports, __webpack_require__) {
 
 // The framer consists of two [Transform Stream][1] subclasses that operate in [object mode][2]:
@@ -106986,7 +107055,7 @@ exports.serializers.data = function(data) {
 
 
 /***/ }),
-/* 677 */
+/* 678 */
 /***/ (function(module, exports, __webpack_require__) {
 
 // The implementation of the [HTTP/2 Header Compression][http2-compression] spec is separated from
@@ -108358,7 +108427,7 @@ function trim(string) {
 
 
 /***/ }),
-/* 678 */
+/* 679 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var assert = __webpack_require__(50);
@@ -108457,7 +108526,7 @@ Connection.prototype = Object.create(Flow.prototype, { constructor: { value: Con
 // Stream management
 // -----------------
 
-var Stream  = __webpack_require__(679).Stream;
+var Stream  = __webpack_require__(680).Stream;
 
 // Initialization:
 Connection.prototype._initializeStreamManagement = function _initializeStreamManagement(firstStreamId) {
@@ -108999,7 +109068,7 @@ Connection.prototype._setInitialStreamWindowSize = function _setInitialStreamWin
 
 
 /***/ }),
-/* 679 */
+/* 680 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var assert = __webpack_require__(50);
@@ -109664,7 +109733,7 @@ exports.serializers.s = function(stream) {
 
 
 /***/ }),
-/* 680 */
+/* 681 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -109896,7 +109965,7 @@ module.exports = function(dependencies) {
 
 
 /***/ }),
-/* 681 */
+/* 682 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -110008,7 +110077,7 @@ module.exports = function(dependencies) {
 
 
 /***/ }),
-/* 682 */
+/* 683 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -110154,7 +110223,7 @@ module.exports = function (dependencies) {
 
 
 /***/ }),
-/* 683 */
+/* 684 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -110211,7 +110280,7 @@ module.exports = function(dependencies) {
 
 
 /***/ }),
-/* 684 */
+/* 685 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -110238,7 +110307,7 @@ function Notification (payload) {
   }
 }
 
-Notification.prototype = __webpack_require__(685);
+Notification.prototype = __webpack_require__(686);
 
 // Create setter methods for properties
 ["payload", "expiry", "priority", "alert", "body", "locKey",
@@ -110323,7 +110392,7 @@ module.exports = Notification;
 
 
 /***/ }),
-/* 685 */
+/* 686 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -110455,7 +110524,7 @@ module.exports = {
 
 
 /***/ }),
-/* 686 */
+/* 687 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -110487,7 +110556,7 @@ module.exports = token;
 
 
 /***/ }),
-/* 687 */
+/* 688 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";

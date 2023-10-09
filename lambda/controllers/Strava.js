@@ -29,6 +29,13 @@ var apnProvider = new apn.Provider(apnOptions);
 const mongoClient = new MongoClient(mongoDbConnectUri);
 const clientPromise = mongoClient.connect();
 
+
+var respondTo = (status, entity) => {
+    return new Promise((resolve, _) => {
+        respondWith(resolve, status, entity);
+    })
+}
+
 // responds to the Strava callback challenge
 exports.stravaChallenge = async (args) => {
     console.log("stravaChallenge")
@@ -36,9 +43,18 @@ exports.stravaChallenge = async (args) => {
     const challenge = args["hub.challenge"];
     const verifyToken = args["hub.verify_token"];
 
+    console.log(mode, challenge, verifyToken);
+
+    if (typeof mode === "undefined" || typeof challenge === "undefined" || typeof verifyToken === "undefined") {
+        return respondTo(400, {
+            message: "invalid arguments"
+        });
+    }
+
     if (verifyToken !== stravaCallbackChallenge) {
-        respondWith(resolve, 400, "invalid challenge");
-        return;
+        return respondTo(400, {
+            message: "invalid challenge"
+        });
     }
 
     console.log(mode, challenge, verifyToken)
