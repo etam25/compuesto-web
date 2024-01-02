@@ -205,7 +205,7 @@ exports.enableSubscriptionsForClient = (args) => {
         let stravaSubscriptionRequest = {
             client_id: stravaApplicationClientId,
             client_secret: stravaApplicationClientSecret,
-            callback_url: `https://${stravaCallbackHost}/.netlify/functions/main/stravaWebhook`,
+            callback_url: `https://${stravaCallbackHost}/api/v1/stravaWebhook`,
             verify_token: stravaCallbackChallenge
         }
 
