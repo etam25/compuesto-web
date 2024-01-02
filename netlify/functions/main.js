@@ -89010,7 +89010,7 @@ const {
 } = __webpack_require__(236);
 const stravaApplicationClientId = 41255;
 const stravaApplicationClientSecret = "f2817ee2004912c1a4977dbfa77ab3e3ff7970a3";
-const stravaCallbackHost = "fehguy.eatbacon.org";
+const stravaCallbackHost = "app.elodietam.com";
 const stravaCallbackChallenge = `compuesto-strava-subcribe-${stravaCallbackHost}`;
 const mongodbPassword = "Ayv1ZXqWMGQkvb8T";
 const mongoDbConnectUri = `mongodb+srv://compuesto:${mongodbPassword}@cluster0.vceovry.mongodb.net/?retryWrites=true`;
