@@ -18,7 +18,7 @@ const apnsDevelopmentCertData = Buffer.from(apnsP8KeyB64Encoded, "base64").toStr
 var apnOptions = {
     token: {
         key: apnsDevelopmentCertData,
-        keyId: "LX3Q622P2K",
+        keyId: "X36ZLTN8CT",
         teamId: "9A4B8K3YLB"
     },
     production: true
