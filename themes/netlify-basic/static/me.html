@@ -11,13 +11,16 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f3f4f2;
-      --ink: #1a1a1a;
-      --soft: #4a4a4a;
-      --muted: #7d7d7d;
-      --line: #d2d6d1;
-      --accent: #3c5f7f;
-      --index: #7b8798;
+      --bg: #fdf6f8;
+      --ink: #2d1b2e;
+      --soft: #5a4458;
+      --muted: #7a6475;
+      --line: #ecd3dd;
+      --accent: #c2416b;
+      --accent-2: #7c4dcc;
+      --index: #9a5f8a;
+      --tint: rgba(194, 65, 107, 0.07);
+      --tint-strong: rgba(194, 65, 107, 0.13);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -27,9 +30,11 @@
     body {
       background-color: var(--bg);
       background-image:
-        linear-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
-      background-size: 140px 140px;
+        radial-gradient(circle at 8% 0%, rgba(244, 114, 182, 0.2), transparent 38rem),
+        radial-gradient(circle at 100% 18%, rgba(167, 139, 250, 0.18), transparent 32rem),
+        linear-gradient(rgba(194, 65, 107, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(194, 65, 107, 0.045) 1px, transparent 1px);
+      background-size: auto, auto, 140px 140px, 140px 140px;
       color: var(--ink);
       font-family: "IBM Plex Mono", ui-monospace, monospace;
       line-height: 1.5;
@@ -88,9 +93,14 @@
       display: inline-flex; align-items: flex-end; gap: 0.08em; min-height: 1.2em;
     }
     .typing-caret {
-      width: 0.08em; height: 0.95em; background: currentColor;
+      width: 0.08em; height: 0.95em; background: var(--accent-2);
       transform: translateY(-0.03em);
       animation: caret-blink 0.9s steps(1) infinite;
+    }
+    .typing-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
     }
     .typing-caret.is-done { animation: none; opacity: 0; }
     @keyframes caret-blink { 50% { opacity: 0; } }
@@ -99,17 +109,24 @@
     .intro-now { font-size: 1rem; line-height: 1.65; max-width: 74ch; margin-bottom: 1rem; }
     .intro-detail { color: var(--muted); font-size: 0.82rem; }
 
+    .intro-photo {
+      grid-column: 2; grid-row: 1 / 3; align-self: start;
+      width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+      border: 1px solid var(--line); border-radius: 0.6rem;
+      box-shadow: 0.6rem 0.6rem 0 var(--tint-strong);
+    }
+
     .highlight-card {
-      grid-column: 2; align-self: start;
+      grid-column: 1; align-self: start; margin-top: 1.6rem; max-width: 40rem;
       display: grid; gap: 0.45rem;
       padding: 0.95rem 1rem;
       border: 1px solid var(--line); border-radius: 0.35rem;
-      background: rgba(60, 95, 127, 0.08);
+      background: var(--tint);
       text-decoration: none;
       transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
     }
     .highlight-card:hover, .highlight-card:focus-visible {
-      border-color: var(--accent); background: rgba(60, 95, 127, 0.13); transform: translateY(-1px);
+      border-color: var(--accent); background: var(--tint-strong); transform: translateY(-1px);
     }
     .highlight-status { font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
     .highlight-card h3 { font-size: 1rem; font-weight: 500; }
@@ -198,10 +215,10 @@
       padding: 0.34rem 0.55rem; font: inherit; font-size: 0.76rem; line-height: 1; cursor: pointer;
     }
     .project-filter:hover, .project-filter:focus-visible, .project-filter.is-active { color: var(--ink); border-color: var(--accent); outline: none; }
-    .project-filter.is-active { background: rgba(60, 95, 127, 0.09); }
+    .project-filter.is-active { background: var(--tint-strong); }
 
     .work-card { border-top: 1px solid var(--line); transition: border-color 0.15s ease, background 0.15s ease; }
-    .work-card:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.28); }
+    .work-card:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.5); }
     .work-card-body {
       display: grid;
       grid-template-columns: minmax(7rem, 0.55fr) minmax(14rem, 1.35fr) minmax(18rem, 2fr);
@@ -234,7 +251,8 @@
       .home-grid { row-gap: 2rem; padding-bottom: 1.4rem; }
       .course-columns { grid-template-columns: 1fr; }
       .intro-column { grid-template-columns: 1fr; row-gap: 1.6rem; padding-bottom: 1.8rem; }
-      .highlight-card { grid-column: 1; }
+      .intro-photo { grid-column: 1; grid-row: auto; max-width: 20rem; }
+      .highlight-card { grid-column: 1; margin-top: 0; }
       .intro-footer { flex-direction: column; align-items: flex-start; margin-top: 0; }
       .work-panel-head { flex-direction: column; gap: 0.35rem; }
       .work-card-body { grid-template-columns: 1fr; padding: 1.2rem 0 1.4rem; }
@@ -287,6 +305,8 @@
               <a href="https://apple.co/3LMcKIj" target="_blank" rel="noopener noreferrer" class="inline-link">Compuesto on the App Store -&gt;</a>
             </p>
           </div>
+
+          <img src="/elodie.jpg" alt="Elodie riding a yellow road bike in a pink jersey and helmet on a paint-splattered road" class="intro-photo" width="560" height="700" />
 
           <a href="/" class="highlight-card">
             <span class="highlight-status">Highlight project &middot; Live on the App Store</span>
