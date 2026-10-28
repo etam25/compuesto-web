@@ -258,7 +258,7 @@
       <div class="nav-links">
         <a href="#all-projects" class="nav-link">Projects</a>
         <a href="#research-list" class="nav-link">Research</a>
-        <a href="#classes" class="nav-link">Classes</a>
+        <a href="#classes" class="nav-link">Courses</a>
         <a href="#contact" class="nav-link">Contact</a>
       </div>
     </div>
@@ -276,7 +276,7 @@
               Boston University Computer Science + Economics dual major | software for healthcare, cycling and markets
             </p>
             <p class="intro-now">
-              <strong>Currently:</strong> shipping <a href="/" class="inline-link">Compuesto</a>, an iOS app that tells cyclists when their bike needs service, and building ML models that predict how liver patients recover from surgery.
+              <strong>Currently:</strong> shipping <a href="/" class="inline-link">Compuesto</a>, an iOS app that tells cyclists when their bike needs service, and building full-stack and ML tools that predict how patients recover from liver transplants.
             </p>
             <p class="intro-detail">
               Boston, MA &middot;
@@ -312,15 +312,16 @@
                 <span class="org-mark" aria-hidden="true">ML</span>
                 <div>
                   <h3>Melcher Lab, Stanford Medicine</h3>
-                  <p class="exp-role">Software &amp; ML Research</p>
+                  <p class="exp-role">Full-Stack &amp; ML Engineering</p>
                 </div>
               </div>
               <div class="exp-body">
-                <p>Building software that helps liver surgery patients recover by connecting their clinical data and surgical notes to real outcomes.</p>
+                <p>Full-stack engineering on a clinical platform that helps patients recover from liver transplants. The system links each patient's data and surgical notes to the outcomes that followed, giving surgeons and care teams an earlier, data-backed read on who is likely to struggle and why.</p>
                 <ul>
-                  <li>Developing an iOS app that uses patient data to predict short- and long-term surgical outcomes, so care teams can head off complications early.</li>
-                  <li>Owned data normalization: turning heterogeneous patient records and free-text surgery notes into a consistent dataset a model can learn from.</li>
-                  <li>Training an ML model on historical recovery trends that will predict how a new patient is likely to recover.</li>
+                  <li>Developing an iOS app that turns patient data into predictions of short- and long-term transplant outcomes, so complications can be anticipated and headed off rather than discovered after the fact.</li>
+                  <li>Building the back end in Python, with patient and outcome data modeled in SQL and the services hosted on Google Cloud Platform (GCP), connecting the app, the data pipeline and the model end to end.</li>
+                  <li>Responsible for data normalization: reconciling inconsistent patient records and free-text surgery notes into one clean, consistent dataset that downstream analysis and modeling can trust.</li>
+                  <li>Developing an ML model that learns from past recovery trends to predict how a new transplant patient is likely to recover.</li>
                 </ul>
               </div>
             </article>
@@ -333,26 +334,36 @@
                 </div>
               </div>
               <div class="exp-body">
-                <p>Designed the front end in Figma and built a working stub application to prototype a connected-home product.</p>
+                <p>Consulted on the early design of a connected-home product, taking it from rough ideas to an interface people could actually hold and test before any hardware was ready.</p>
+                <ul>
+                  <li>Rapid, iterative design using Figma: turned feedback into revised screens and clickable flows in short cycles, so the team could compare directions and settle on one quickly.</li>
+                  <li>Mocked a complex system of devices, sensors and home state with Swift tooling, so the user interface could be tested end to end without the real IoT back end in place.</li>
+                  <li>Delivered a working stub application that turned the Figma designs into something testers could tap through, surfacing usability issues while they were still cheap to fix.</li>
+                </ul>
               </div>
             </article>
             <article class="exp-row">
               <div class="exp-head">
                 <span class="org-mark" aria-hidden="true">Art</span>
                 <div>
-                  <h3>Not-for-Profit Art Store</h3>
+                  <h3>Art for Awareness</h3>
                   <p class="exp-role">Founder &amp; Artist</p>
                 </div>
               </div>
               <div class="exp-body">
-                <p>Painted and sold original watercolor and oil works, with proceeds going to a non-profit.</p>
+                <p>Started a small storefront to put art to work for a good cause.</p>
+                <ul>
+                  <li>Painted original watercolor and oil works and sold them online through an Etsy shop.</li>
+                  <li>Ran the shop end to end, from creating each piece to photographing and listing it, talking with buyers and shipping orders.</li>
+                  <li>Donated all proceeds to charity.</li>
+                </ul>
               </div>
             </article>
           </div>
         </section>
 
         <section class="home-column section-block" id="classes">
-          <h2>Some Classes</h2>
+          <h2>Completed Courses</h2>
           <div class="course-columns">
             <div>
               <p class="course-group">Computer Science</p>
@@ -437,19 +448,19 @@
                   <span class="project-type">Consulting</span>
                 </div>
                 <h3 class="work-card-title">Smart Home App Prototype</h3>
-                <p class="work-card-summary">Prototyping consulting for an IoT home application: designed the interface in Figma, then built a stub application so the flows could be clicked through and tested before the hardware integration existed.</p>
-                <span class="project-tech">Figma, front-end prototyping, IoT</span>
+                <p class="work-card-summary">Prototyping consulting for an IoT home application. Rapid, iterative design in Figma, then a stub app with a mocked device system built using Swift tools, so the interface could be tested before the real hardware integration existed.</p>
+                <span class="project-tech">Figma, Swift, UI testing, system mocking, IoT</span>
               </div>
             </article>
             <article class="work-card project-card" data-groups="design community">
               <div class="work-card-body">
                 <div class="project-link-top">
                   <span class="project-type">Art</span>
-                  <span class="project-type">Non-profit</span>
+                  <span class="project-type">Charity</span>
                 </div>
-                <h3 class="work-card-title">Not-for-Profit Art Store</h3>
-                <p class="work-card-summary">Created and sold original watercolor and oil paintings, donating the proceeds to a non-profit.</p>
-                <span class="project-tech">Watercolor, oil painting</span>
+                <h3 class="work-card-title">Art for Awareness</h3>
+                <p class="work-card-summary">Painted original watercolor and oil works and sold them on Etsy, donating all proceeds to charity.</p>
+                <span class="project-tech">Watercolor, oil painting, Etsy</span>
               </div>
             </article>
           </div>
@@ -460,7 +471,7 @@
           <div class="work-panel-head">
             <div>
               <h2>Research</h2>
-              <p class="list-intro">Clinical machine learning for surgical recovery.</p>
+              <p class="list-intro">Clinical machine learning for liver transplant recovery.</p>
             </div>
             <p class="panel-count">1 item</p>
           </div>
@@ -470,14 +481,14 @@
                 <span class="project-type">Medical AI</span>
                 <span class="project-type">iOS</span>
               </div>
-              <h3 class="work-card-title">Predicting Liver Surgery Recovery &middot; Melcher Lab, Stanford</h3>
-              <p class="work-card-summary">Associating patient data and surgery notes with outcomes to predict short- and long-term recovery after liver surgery, and surfacing those predictions in an iOS app to help minimize complications.</p>
+              <h3 class="work-card-title">Predicting Liver Transplant Recovery &middot; Melcher Lab, Stanford</h3>
+              <p class="work-card-summary">Associating patient data and surgery notes with outcomes to predict short- and long-term recovery after a liver transplant, and surfacing those predictions in an iOS app to help minimize complications.</p>
               <ul class="work-card-points">
                 <li>Data normalization across patient records and surgical notes</li>
                 <li>ML model trained on historical recovery trends</li>
                 <li>iOS app that puts outcome predictions in front of patients and care teams</li>
               </ul>
-              <span class="project-tech">Swift, iOS, machine learning, clinical data</span>
+              <span class="project-tech">Swift, iOS, Python, SQL, GCP, machine learning, clinical data</span>
             </div>
           </article>
         </section>
