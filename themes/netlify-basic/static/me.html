@@ -150,6 +150,7 @@
     .exp-head { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.85rem; align-items: start; }
     .exp-head h3 { font-size: 0.95rem; font-weight: 500; line-height: 1.35; }
     .exp-role { color: var(--accent); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.3rem; }
+    .exp-meta { color: var(--muted); font-size: 0.76rem; margin-top: 0.2rem; }
     .exp-body { color: var(--soft); font-size: 0.88rem; line-height: 1.6; max-width: 68ch; }
     .exp-body ul { margin: 0.6rem 0 0 1.1rem; display: grid; gap: 0.35rem; font-size: 0.85rem; }
     .org-mark {
@@ -160,6 +161,7 @@
     }
 
     /* Classes */
+    .course-columns h2 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 1rem; }
     .course-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 6vw, 4.5rem); }
     .course-group {
       color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em;
@@ -258,6 +260,8 @@
       <div class="nav-links">
         <a href="#all-projects" class="nav-link">Projects</a>
         <a href="#research-list" class="nav-link">Research</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#experience" class="nav-link">Experience</a>
         <a href="#classes" class="nav-link">Courses</a>
         <a href="#contact" class="nav-link">Contact</a>
       </div>
@@ -273,13 +277,13 @@
               <span class="typing-text" aria-hidden="true">Hi, I'm Elodie.</span><span class="typing-caret" aria-hidden="true"></span>
             </h1>
             <p class="intro-copy">
-              Boston University Computer Science + Economics dual major | software for healthcare, cycling and markets
+              Boston University Computer Science + Economics dual major, Class of 2028 | iOS, macOS and ML for healthcare, smart homes and cycling
             </p>
             <p class="intro-now">
-              <strong>Currently:</strong> shipping <a href="/" class="inline-link">Compuesto</a>, an iOS app that tells cyclists when their bike needs service, and building full-stack and ML tools that predict how patients recover from liver transplants.
+              <strong>Currently:</strong> researching ML and designing iOS for patient and surgeon digital twins at Stanford's Melcher Lab, and building a macOS smart home dashboard for a stealth startup. Creator of <a href="/" class="inline-link">Compuesto</a>, an iOS app that tells cyclists when their bike needs service.
             </p>
             <p class="intro-detail">
-              Boston, MA &middot;
+              Boston, MA / Palo Alto, CA &middot;
               <a href="https://apple.co/3LMcKIj" target="_blank" rel="noopener noreferrer" class="inline-link">Compuesto on the App Store -&gt;</a>
             </p>
           </div>
@@ -293,35 +297,54 @@
 
           <div class="intro-footer">
             <div class="contact-stack">
-              <a href="mailto:elodiet@bu.edu" class="inline-link">Email</a>
-              <!-- TODO: replace with the real LinkedIn profile URL -->
-              <a href="https://www.linkedin.com/in/elodietam/" target="_blank" rel="noopener noreferrer" class="inline-link">LinkedIn</a>
+              <a href="mailto:elodie@elodietam.com" class="inline-link">Email</a>
+              <a href="https://www.linkedin.com/in/elodie-tam/" target="_blank" rel="noopener noreferrer" class="inline-link">LinkedIn</a>
               <!-- TODO: add the resume PDF next to this file at the path below -->
               <a href="/Elodie-Tam-Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-link">Resume</a>
               <a href="https://github.com/etam25" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub</a>
             </div>
-            <span class="intro-email">elodiet@bu.edu</span>
+            <span class="intro-email">elodie@elodietam.com</span>
           </div>
         </article>
 
-        <section class="home-column section-block">
-          <h2>Past Experience</h2>
+        <section class="home-column section-block" id="education">
+          <div class="course-columns">
+            <div>
+              <h2>Education</h2>
+              <ul class="course-list">
+                <li><span class="course-code">2024–28</span><span><strong>Boston University</strong><br />Computer Science + Economics</span></li>
+                <li><span class="course-code">2020–24</span><span><strong>Menlo School</strong><br />Atherton, CA</span></li>
+              </ul>
+            </div>
+            <div>
+              <h2>Skills &amp; Certifications</h2>
+              <ul class="course-list">
+                <li><span class="course-code">Skills</span><span>iOS &amp; macOS development (Swift, SwiftUI, SwiftData), machine learning, Python, SQL, cloud back ends (AWS Lambda, GCP, MongoDB), continuous integration, Figma</span></li>
+                <li><span class="course-code">Cert.</span><span>IRB BioMed / Good Clinical Practice (GCP) Research, All Medical Investigators and Staff</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="home-column section-block" id="experience">
+          <h2>Experience</h2>
           <div class="exp-list">
             <article class="exp-row">
               <div class="exp-head">
                 <span class="org-mark" aria-hidden="true">ML</span>
                 <div>
-                  <h3>Melcher Lab, Stanford Medicine</h3>
-                  <p class="exp-role">Full-Stack &amp; ML Engineering</p>
+                  <h3>Melcher Lab, Stanford University</h3>
+                  <p class="exp-role">ML Researcher &amp; iOS Designer</p>
+                  <p class="exp-meta">May 2026 – Present &middot; Part-time</p>
                 </div>
               </div>
               <div class="exp-body">
-                <p>Full-stack engineering on a clinical platform that helps patients recover from liver transplants. The system links each patient's data and surgical notes to the outcomes that followed, giving surgeons and care teams an earlier, data-backed read on who is likely to struggle and why.</p>
+                <p>Full-stack and machine learning work on a clinical platform that helps patients recover from liver transplants. The platform builds digital twins of patients and surgeons, linking each patient's data and surgical notes to the outcomes that followed, so care teams get an earlier, data-backed read on how recovery is likely to go.</p>
                 <ul>
-                  <li>Developing an iOS app that turns patient data into predictions of short- and long-term transplant outcomes, so complications can be anticipated and headed off rather than discovered after the fact.</li>
-                  <li>Building the back end in Python, with patient and outcome data modeled in SQL and the services hosted on Google Cloud Platform (GCP), connecting the app, the data pipeline and the model end to end.</li>
-                  <li>Responsible for data normalization: reconciling inconsistent patient records and free-text surgery notes into one clean, consistent dataset that downstream analysis and modeling can trust.</li>
-                  <li>Developing an ML model that learns from past recovery trends to predict how a new transplant patient is likely to recover.</li>
+                  <li>Designing the iOS app that brings those digital twins to patients and surgeons, predicting surgical outcomes and monitoring recovery after the operation.</li>
+                  <li>Researching ML methods for forecasting complications, symptom progression and each patient's individual recovery trajectory, using historical recovery trends.</li>
+                  <li>Full-stack engineering: a Python back end, patient and outcome data modeled in SQL, and services hosted on Google Cloud Platform (GCP), connecting the app, the data pipeline and the models end to end.</li>
+                  <li>Responsible for data normalization: reconciling inconsistent patient records and free-text surgery notes into one clean dataset that analysis and modeling can trust.</li>
                 </ul>
               </div>
             </article>
@@ -329,34 +352,118 @@
               <div class="exp-head">
                 <span class="org-mark" aria-hidden="true">IoT</span>
                 <div>
-                  <h3>Smart Home IoT</h3>
-                  <p class="exp-role">Prototyping Consultant</p>
+                  <h3>Stealth Startup</h3>
+                  <p class="exp-role">macOS Contract Engineer</p>
+                  <p class="exp-meta">May 2025 – Present &middot; Remote</p>
                 </div>
               </div>
               <div class="exp-body">
-                <p>Consulted on the early design of a connected-home product, taking it from rough ideas to an interface people could actually hold and test before any hardware was ready.</p>
+                <p>Built a prototype macOS shell application for an external engineering team: one central dashboard that monitors and manages a whole smart home, including weather, solar, sensors, lights, heaters, irrigation, cameras and music. I took it through the full lifecycle, from wireframes to a working SwiftUI app.</p>
                 <ul>
-                  <li>Rapid, iterative design using Figma: turned feedback into revised screens and clickable flows in short cycles, so the team could compare directions and settle on one quickly.</li>
-                  <li>Mocked a complex system of devices, sensors and home state with Swift tooling, so the user interface could be tested end to end without the real IoT back end in place.</li>
-                  <li>Delivered a working stub application that turned the Figma designs into something testers could tap through, surfacing usability issues while they were still cheap to fix.</li>
+                  <li>Rapid, iterative design using Figma: built wireframes from the product requirements document, then refined the UX in short cycles with the product team.</li>
+                  <li>Mocked the complex system of devices and sensors behind the dashboard with Swift tools, so the interface could be tested end to end without the real hardware in place.</li>
+                  <li>Developed modular SwiftUI views for real-time data, with zoomable, scrollable charts for temperature, air quality and system usage.</li>
+                  <li>Engineered a flexible UI that scales to any number of devices, with both whole-home and per-room views, collapsible panels and interactive widgets.</li>
+                  <li>Followed macOS best practices: resizable windows, custom state-driven navigation, state shared across views, and a layout that feels native to the Mac.</li>
                 </ul>
               </div>
             </article>
+            <article class="exp-row">
+              <div class="exp-head">
+                <span class="org-mark" aria-hidden="true">iOS</span>
+                <div>
+                  <h3>Compuesto</h3>
+                  <p class="exp-role">Software Developer &middot; Self-employed</p>
+                  <p class="exp-meta">May 2022 – Jun 2025</p>
+                </div>
+              </div>
+              <div class="exp-body">
+                <p>Designed, built and shipped <a href="/" class="inline-link">Compuesto</a>, an iOS app that helps cyclists keep track of when their bikes need maintenance. It is live on the App Store.</p>
+                <ul>
+                  <li>Imports rides from Strava and tracks wear on every component by mileage and time, then sends a push notification when a part is due for service.</li>
+                  <li>Built in modern Swift with SwiftData, on a serverless back end of AWS Lambda functions and a MongoDB cloud database, deployed on Netlify.</li>
+                  <li>Shipped regular releases to the App Store through a continuous integration pipeline on Xcode Cloud.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="exp-row">
+              <div class="exp-head">
+                <span class="org-mark" aria-hidden="true">Bio</span>
+                <div>
+                  <h3>Snyder Lab, Stanford</h3>
+                  <p class="exp-role">Biotechnology Intern</p>
+                  <p class="exp-meta">Aug 2023 – May 2024 &middot; Stanford, CA</p>
+                </div>
+              </div>
+              <div class="exp-body">
+                <p>Researched how widespread perfluorooctanesulfonic acid (PFOS), a persistent "forever chemical", is across the Bay Area.</p>
+              </div>
+            </article>
+            <article class="exp-row">
+              <div class="exp-head">
+                <span class="org-mark" aria-hidden="true">LED</span>
+                <div>
+                  <h3>University of San Diego</h3>
+                  <p class="exp-role">Engineer, Unfolding Humanity: Phoenix</p>
+                  <p class="exp-meta">Jun 2023 – Aug 2023 &middot; San Diego, CA</p>
+                </div>
+              </div>
+              <div class="exp-body">
+                <p>Joined the team behind Unfolding Humanity, a large-scale art installation that calls attention to unsolved problems in mathematics and physics, presented at Burning Man 2023.</p>
+                <ul>
+                  <li>Wired LEDs for a display of 17,000 of them.</li>
+                  <li>Helped build several of the structure's panels, which appear in the <a href="https://www.youtube.com/watch?v=fPkB9qx3avI" target="_blank" rel="noopener noreferrer" class="inline-link">build video</a>.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="home-column section-block" id="leadership">
+          <h2>Leadership &amp; Service</h2>
+          <div class="exp-list">
             <article class="exp-row">
               <div class="exp-head">
                 <span class="org-mark" aria-hidden="true">Art</span>
                 <div>
                   <h3>Art for Awareness</h3>
                   <p class="exp-role">Founder &amp; Artist</p>
+                  <p class="exp-meta">Sep 2020 – Jun 2023 &middot; Palo Alto, CA</p>
                 </div>
               </div>
               <div class="exp-body">
-                <p>Started a small storefront to put art to work for a good cause.</p>
+                <p>As an art student at Menlo School, I started a charity project to support the Black Lives Matter movement with my own artwork.</p>
                 <ul>
-                  <li>Painted original watercolor and oil works and sold them online through an Etsy shop.</li>
-                  <li>Ran the shop end to end, from creating each piece to photographing and listing it, talking with buyers and shipping orders.</li>
+                  <li>Painted original watercolor and oil works and sold them on <a href="https://www.etsy.com/shop/artAwareness" target="_blank" rel="noopener noreferrer" class="inline-link">Etsy</a>.</li>
+                  <li>Promoted the shop and its cause on Instagram.</li>
                   <li>Donated all proceeds to charity.</li>
                 </ul>
+              </div>
+            </article>
+            <article class="exp-row">
+              <div class="exp-head">
+                <span class="org-mark" aria-hidden="true">VEX</span>
+                <div>
+                  <h3>Menlo Robotics (VEX)</h3>
+                  <p class="exp-role">Team Lead &amp; Mechanical Engineer</p>
+                  <p class="exp-meta">Aug 2022 – May 2023 &middot; Atherton, CA</p>
+                </div>
+              </div>
+              <div class="exp-body">
+                <p>Led Menlo School's VEX robotics team for the season while serving as one of its mechanical engineers.</p>
+              </div>
+            </article>
+            <article class="exp-row">
+              <div class="exp-head">
+                <span class="org-mark" aria-hidden="true">STEM</span>
+                <div>
+                  <h3>Stanford VMware Women's Leadership Innovation Lab</h3>
+                  <p class="exp-role">Seeds of Change Intern</p>
+                  <p class="exp-meta">Aug 2021 – Jun 2022 &middot; Remote</p>
+                </div>
+              </div>
+              <div class="exp-body">
+                <p>Intern in Stanford's Seeds of Change program, which develops leadership skills in young women pursuing STEM.</p>
               </div>
             </article>
           </div>
@@ -403,14 +510,15 @@
           <div class="work-panel-head">
             <div>
               <h2>Projects</h2>
-              <p class="list-intro">Apps, prototypes and side work, from a shipped iOS app to a charity art store.</p>
+              <p class="list-intro">Apps, prototypes and builds, from a shipped iOS app to a Burning Man installation.</p>
             </div>
-            <p class="panel-count" aria-live="polite" data-archive-count>4 projects</p>
+            <p class="panel-count" aria-live="polite" data-archive-count>5 projects</p>
           </div>
           <div class="project-filter-bar" role="toolbar" aria-label="Project filters">
             <button type="button" class="project-filter is-active" data-filter="all" aria-pressed="true">All</button>
             <button type="button" class="project-filter" data-filter="software" aria-pressed="false">Software</button>
             <button type="button" class="project-filter" data-filter="design" aria-pressed="false">Design</button>
+            <button type="button" class="project-filter" data-filter="hardware" aria-pressed="false">Hardware</button>
             <button type="button" class="project-filter" data-filter="community" aria-pressed="false">Community</button>
           </div>
           <div data-project-archive>
@@ -428,8 +536,19 @@
                   <li>Push notifications to riders through Apple Push Notification service (APNs)</li>
                   <li>Serverless back end on AWS Lambda with MongoDB, deployed on Netlify</li>
                 </ul>
-                <span class="project-tech">Swift, SwiftData, SwiftUI, Strava API, APNs, AWS Lambda, MongoDB, Netlify</span>
+                <span class="project-tech">Swift, SwiftData, SwiftUI, Strava API, APNs, AWS Lambda, MongoDB, Netlify, Xcode Cloud CI</span>
               </a>
+            </article>
+            <article class="work-card project-card" data-groups="software design">
+              <div class="work-card-body">
+                <div class="project-link-top">
+                  <span class="project-type">macOS</span>
+                  <span class="project-type">Contract</span>
+                </div>
+                <h3 class="work-card-title">Smart Home Control Dashboard</h3>
+                <p class="work-card-summary">A prototype macOS app for a stealth startup that monitors and controls a whole smart home (weather, solar, sensors, lights, heaters, irrigation, cameras and music) from one dashboard. Designed in Figma, then built in SwiftUI against a mocked device system.</p>
+                <span class="project-tech">Swift, SwiftUI, macOS, Figma, Swift Charts, system mocking</span>
+              </div>
             </article>
             <article class="work-card project-card" data-groups="software">
               <div class="work-card-body">
@@ -441,27 +560,27 @@
                 <span class="project-tech">Data visualization, market data, AI recommendations (planned)</span>
               </div>
             </article>
-            <article class="work-card project-card" data-groups="software design">
-              <div class="work-card-body">
+            <article class="work-card project-card" data-groups="hardware">
+              <a href="https://www.youtube.com/watch?v=fPkB9qx3avI" target="_blank" rel="noopener noreferrer" class="work-card-body">
                 <div class="project-link-top">
-                  <span class="project-type">IoT</span>
-                  <span class="project-type">Consulting</span>
+                  <span class="project-type">Installation</span>
+                  <span class="project-type">Burning Man 2023</span>
                 </div>
-                <h3 class="work-card-title">Smart Home App Prototype</h3>
-                <p class="work-card-summary">Prototyping consulting for an IoT home application. Rapid, iterative design in Figma, then a stub app with a mocked device system built using Swift tools, so the interface could be tested before the real hardware integration existed.</p>
-                <span class="project-tech">Figma, Swift, UI testing, system mocking, IoT</span>
-              </div>
+                <h3 class="work-card-title">Unfolding Humanity: Phoenix (build video) -&gt;</h3>
+                <p class="work-card-summary">A large-scale installation about unsolved problems in mathematics and physics, built with a University of San Diego team. I wired LEDs for its 17,000-LED display and helped build several panels.</p>
+                <span class="project-tech">LED wiring, electrical engineering, mechanical fabrication</span>
+              </a>
             </article>
             <article class="work-card project-card" data-groups="design community">
-              <div class="work-card-body">
+              <a href="https://www.etsy.com/shop/artAwareness" target="_blank" rel="noopener noreferrer" class="work-card-body">
                 <div class="project-link-top">
                   <span class="project-type">Art</span>
                   <span class="project-type">Charity</span>
                 </div>
-                <h3 class="work-card-title">Art for Awareness</h3>
-                <p class="work-card-summary">Painted original watercolor and oil works and sold them on Etsy, donating all proceeds to charity.</p>
-                <span class="project-tech">Watercolor, oil painting, Etsy</span>
-              </div>
+                <h3 class="work-card-title">Art for Awareness -&gt;</h3>
+                <p class="work-card-summary">Painted original watercolor and oil works and sold them on Etsy in support of the Black Lives Matter movement, donating all proceeds to charity.</p>
+                <span class="project-tech">Watercolor, oil painting, Etsy, Instagram</span>
+              </a>
             </article>
           </div>
         </section>
@@ -471,9 +590,9 @@
           <div class="work-panel-head">
             <div>
               <h2>Research</h2>
-              <p class="list-intro">Clinical machine learning for liver transplant recovery.</p>
+              <p class="list-intro">Clinical machine learning and environmental biotechnology.</p>
             </div>
-            <p class="panel-count">1 item</p>
+            <p class="panel-count">2 items</p>
           </div>
           <article class="work-card">
             <div class="work-card-body">
@@ -481,14 +600,24 @@
                 <span class="project-type">Medical AI</span>
                 <span class="project-type">iOS</span>
               </div>
-              <h3 class="work-card-title">Predicting Liver Transplant Recovery &middot; Melcher Lab, Stanford</h3>
-              <p class="work-card-summary">Associating patient data and surgery notes with outcomes to predict short- and long-term recovery after a liver transplant, and surfacing those predictions in an iOS app to help minimize complications.</p>
+              <h3 class="work-card-title">Digital Twins for Liver Transplant Recovery &middot; Melcher Lab, Stanford</h3>
+              <p class="work-card-summary">Patient and surgeon digital twins that link clinical data and surgery notes to outcomes, predicting surgical results and monitoring recovery after a liver transplant through an iOS app.</p>
               <ul class="work-card-points">
+                <li>ML methods for forecasting complications, symptom progression and recovery trajectories</li>
                 <li>Data normalization across patient records and surgical notes</li>
-                <li>ML model trained on historical recovery trends</li>
-                <li>iOS app that puts outcome predictions in front of patients and care teams</li>
+                <li>Python back end with SQL data modeling, hosted on GCP</li>
               </ul>
               <span class="project-tech">Swift, iOS, Python, SQL, GCP, machine learning, clinical data</span>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-card-body">
+              <div class="project-link-top">
+                <span class="project-type">Biotech</span>
+              </div>
+              <h3 class="work-card-title">PFOS Prevalence in the Bay Area &middot; Snyder Lab, Stanford</h3>
+              <p class="work-card-summary">Researched how widespread perfluorooctanesulfonic acid (PFOS), a persistent "forever chemical", is across the Bay Area.</p>
+              <span class="project-tech">Environmental health, biotechnology</span>
             </div>
           </article>
         </section>
