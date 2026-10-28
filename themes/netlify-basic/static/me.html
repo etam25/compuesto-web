@@ -1,1 +1,587 @@
-hello!
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elodie Tam | Portfolio</title>
+  <meta name="description" content="Elodie Tam is a Boston University Computer Science and Economics dual major building iOS apps, healthcare software and data-driven tools." />
+  <meta name="author" content="Elodie Tam" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f4f2;
+      --ink: #1a1a1a;
+      --soft: #4a4a4a;
+      --muted: #7d7d7d;
+      --line: #d2d6d1;
+      --accent: #3c5f7f;
+      --index: #7b8798;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
+      background-size: 140px 140px;
+      color: var(--ink);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .container { width: min(1060px, 90vw); margin: 0 auto; }
+
+    .skip-link {
+      position: absolute; top: -100px; left: 1rem;
+      background: var(--ink); color: #fff;
+      padding: 0.55rem 0.8rem; border-radius: 0.4rem; z-index: 10;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* Nav */
+    .main-nav { border-bottom: 1px solid var(--line); }
+    .nav-content {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 1rem 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--soft); }
+    .brand-mark { color: var(--muted); font-size: 1rem; line-height: 1; }
+    .brand-text { font-size: 0.9rem; font-weight: 500; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .nav-link { font-size: 0.82rem; font-weight: 500; color: var(--soft); text-decoration: none; }
+    .nav-link:hover { color: var(--ink); }
+
+    /* Home grid */
+    .home-main { padding-top: 1.3rem; }
+    .home-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 2.8rem;
+      padding-bottom: 2.4rem;
+    }
+    .home-column { min-width: 0; }
+
+    .intro-column {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+      column-gap: clamp(2rem, 6vw, 5rem);
+      padding: 0.8rem 0 2.4rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .intro-text { grid-column: 1; }
+    .intro-title {
+      color: var(--accent);
+      font-size: clamp(2.15rem, 4vw, 3.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      display: inline-flex; align-items: flex-end; gap: 0.08em; min-height: 1.2em;
+    }
+    .typing-caret {
+      width: 0.08em; height: 0.95em; background: currentColor;
+      transform: translateY(-0.03em);
+      animation: caret-blink 0.9s steps(1) infinite;
+    }
+    .typing-caret.is-done { animation: none; opacity: 0; }
+    @keyframes caret-blink { 50% { opacity: 0; } }
+
+    .intro-copy { color: var(--soft); font-size: 1.03rem; max-width: 46ch; margin-bottom: 1.7rem; }
+    .intro-now { font-size: 1rem; line-height: 1.65; max-width: 74ch; margin-bottom: 1rem; }
+    .intro-detail { color: var(--muted); font-size: 0.82rem; }
+
+    .highlight-card {
+      grid-column: 2; align-self: start;
+      display: grid; gap: 0.45rem;
+      padding: 0.95rem 1rem;
+      border: 1px solid var(--line); border-radius: 0.35rem;
+      background: rgba(60, 95, 127, 0.08);
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    .highlight-card:hover, .highlight-card:focus-visible {
+      border-color: var(--accent); background: rgba(60, 95, 127, 0.13); transform: translateY(-1px);
+    }
+    .highlight-status { font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .highlight-card h3 { font-size: 1rem; font-weight: 500; }
+    .highlight-card p { color: var(--soft); font-size: 0.88rem; }
+    .highlight-card .project-tech { margin-top: 0.15rem; }
+    .highlight-cta { font-size: 0.86rem; }
+
+    .intro-footer {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem 2rem; margin-top: 2rem; padding-top: 1rem;
+      border-top: 1px dotted var(--line);
+    }
+    .contact-stack { display: flex; flex-wrap: wrap; gap: 0.55rem 1.35rem; }
+    .intro-email { color: var(--muted); font-size: 0.78rem; }
+
+    .inline-link {
+      color: var(--ink);
+      text-decoration: underline dotted 1px;
+      text-underline-offset: 4px;
+      font-size: 0.94rem;
+    }
+    .inline-link:hover { color: var(--accent); }
+    .intro-detail .inline-link { font-size: inherit; }
+
+    strong { font-weight: 500; color: var(--ink); }
+
+    /* Experience */
+    .section-block > h2 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .exp-row {
+      display: grid;
+      grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 2fr);
+      column-gap: clamp(1.5rem, 4vw, 3rem);
+      row-gap: 0.75rem;
+      padding: 1.2rem 0 1.4rem;
+      border-top: 1px solid var(--line);
+    }
+    .exp-head { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.85rem; align-items: start; }
+    .exp-head h3 { font-size: 0.95rem; font-weight: 500; line-height: 1.35; }
+    .exp-role { color: var(--accent); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.3rem; }
+    .exp-body { color: var(--soft); font-size: 0.88rem; line-height: 1.6; max-width: 68ch; }
+    .exp-body ul { margin: 0.6rem 0 0 1.1rem; display: grid; gap: 0.35rem; font-size: 0.85rem; }
+    .org-mark {
+      height: 3.25rem; border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--accent); font-size: 0.95rem; font-weight: 500;
+    }
+
+    /* Classes */
+    .course-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 6vw, 4.5rem); }
+    .course-group {
+      color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em;
+      padding-bottom: 0.55rem; border-bottom: 1px solid var(--line);
+    }
+    .course-list { list-style: none; }
+    .course-list li {
+      display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem;
+      padding: 0.55rem 0; border-bottom: 1px dotted var(--line);
+      font-size: 0.88rem; color: var(--soft);
+    }
+    .course-code { color: var(--index); font-size: 0.8rem; padding-top: 0.08rem; }
+
+    /* Work browser */
+    .work-browser { padding: 1.8rem 0 2.4rem; }
+    .work-tabs { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+    .work-tab {
+      border: 0; border-bottom: 2px solid transparent; background: transparent;
+      color: var(--soft); padding: 0 0 0.6rem;
+      font: inherit; font-size: 0.84rem; font-weight: 500; line-height: 1; cursor: pointer;
+    }
+    .work-tab:hover, .work-tab:focus-visible, .work-tab.is-active { color: var(--ink); border-color: var(--accent); outline: none; }
+
+    .work-panel { display: grid; gap: 1rem; }
+    .work-panel[hidden] { display: none !important; }
+    .work-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.8rem; }
+    .work-panel-head h2 { font-size: 1.25rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 0.55rem; }
+    .list-intro { color: var(--muted); font-size: 0.82rem; line-height: 1.55; max-width: 60ch; }
+    .panel-count { margin-top: 0.25rem; color: var(--muted); font-size: 0.76rem; white-space: nowrap; }
+
+    .project-filter-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; padding-bottom: 0.25rem; }
+    .project-filter {
+      border: 1px solid var(--line); background: transparent; color: var(--soft);
+      padding: 0.34rem 0.55rem; font: inherit; font-size: 0.76rem; line-height: 1; cursor: pointer;
+    }
+    .project-filter:hover, .project-filter:focus-visible, .project-filter.is-active { color: var(--ink); border-color: var(--accent); outline: none; }
+    .project-filter.is-active { background: rgba(60, 95, 127, 0.09); }
+
+    .work-card { border-top: 1px solid var(--line); transition: border-color 0.15s ease, background 0.15s ease; }
+    .work-card:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.28); }
+    .work-card-body {
+      display: grid;
+      grid-template-columns: minmax(7rem, 0.55fr) minmax(14rem, 1.35fr) minmax(18rem, 2fr);
+      column-gap: clamp(1.2rem, 2.5vw, 2.2rem);
+      row-gap: 0.55rem;
+      padding: 1.15rem 0 1.35rem;
+      text-decoration: none; color: inherit;
+    }
+    a.work-card-body:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    a.work-card-body:hover .work-card-title { color: var(--accent); }
+    .project-link-top { grid-column: 1; grid-row: 1 / 4; display: flex; flex-wrap: wrap; gap: 0.35rem; align-content: start; }
+    .project-type { color: var(--accent); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .work-card-title { grid-column: 2; grid-row: 1 / 4; font-size: 0.92rem; font-weight: 500; line-height: 1.38; }
+    .work-card-summary { grid-column: 3; color: var(--soft); font-size: 0.82rem; line-height: 1.55; }
+    .work-card-points { grid-column: 3; margin-left: 1rem; color: var(--soft); font-size: 0.8rem; line-height: 1.5; display: grid; gap: 0.2rem; }
+    .project-tech { grid-column: 3; color: var(--muted); font-size: 0.75rem; line-height: 1.45; }
+
+    footer { padding-bottom: 2rem; }
+    .footer-shell { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+    .copyright { color: var(--muted); font-size: 0.8rem; }
+
+    @media (max-width: 900px) {
+      .exp-row { grid-template-columns: 1fr; }
+      .work-card-body { grid-template-columns: minmax(6rem, 0.45fr) minmax(12rem, 1fr) minmax(15rem, 1.45fr); column-gap: 1.2rem; }
+    }
+
+    @media (max-width: 760px) {
+      .container { width: auto; margin: 0 16px; }
+      .nav-content { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .home-grid { row-gap: 2rem; padding-bottom: 1.4rem; }
+      .course-columns { grid-template-columns: 1fr; }
+      .intro-column { grid-template-columns: 1fr; row-gap: 1.6rem; padding-bottom: 1.8rem; }
+      .highlight-card { grid-column: 1; }
+      .intro-footer { flex-direction: column; align-items: flex-start; margin-top: 0; }
+      .work-panel-head { flex-direction: column; gap: 0.35rem; }
+      .work-card-body { grid-template-columns: 1fr; padding: 1.2rem 0 1.4rem; }
+      .project-link-top, .work-card-title, .work-card-summary, .work-card-points, .project-tech { grid-column: 1; grid-row: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .typing-caret { animation: none; opacity: 0; }
+      .highlight-card { transition: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <nav class="main-nav">
+    <div class="container nav-content">
+      <a class="brand" href="#top" aria-label="Go to top">
+        <span class="brand-mark">&sum;</span>
+        <span class="brand-text">Elodie Tam</span>
+      </a>
+      <div class="nav-links">
+        <a href="#all-projects" class="nav-link">Projects</a>
+        <a href="#research-list" class="nav-link">Research</a>
+        <a href="#classes" class="nav-link">Classes</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="home-main">
+    <div class="container">
+      <section class="home-grid">
+        <article class="home-column intro-column" id="contact">
+          <div class="intro-text">
+            <h1 class="intro-title" data-typing-text="Hi, I'm Elodie." aria-label="Hi, I'm Elodie.">
+              <span class="typing-text" aria-hidden="true">Hi, I'm Elodie.</span><span class="typing-caret" aria-hidden="true"></span>
+            </h1>
+            <p class="intro-copy">
+              Boston University Computer Science + Economics dual major | software for healthcare, cycling and markets
+            </p>
+            <p class="intro-now">
+              <strong>Currently:</strong> shipping <a href="/" class="inline-link">Compuesto</a>, an iOS app that tells cyclists when their bike needs service, and building ML models that predict how liver patients recover from surgery.
+            </p>
+            <p class="intro-detail">
+              Boston, MA &middot;
+              <a href="https://apple.co/3LMcKIj" target="_blank" rel="noopener noreferrer" class="inline-link">Compuesto on the App Store -&gt;</a>
+            </p>
+          </div>
+
+          <a href="/" class="highlight-card">
+            <span class="highlight-status">Highlight project &middot; Live on the App Store</span>
+            <h3>Compuesto -&gt;</h3>
+            <p>An iOS app that tracks every bike, component and ride, imports mileage from Strava, and sends a push notification when a chain, tire or battery is due for maintenance.</p>
+            <span class="project-tech">Swift, SwiftData, Strava API, APNs, AWS Lambda, MongoDB, Netlify</span>
+          </a>
+
+          <div class="intro-footer">
+            <div class="contact-stack">
+              <a href="mailto:elodiet@bu.edu" class="inline-link">Email</a>
+              <!-- TODO: replace with the real LinkedIn profile URL -->
+              <a href="https://www.linkedin.com/in/elodietam/" target="_blank" rel="noopener noreferrer" class="inline-link">LinkedIn</a>
+              <!-- TODO: add the resume PDF next to this file at the path below -->
+              <a href="/Elodie-Tam-Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-link">Resume</a>
+              <a href="https://github.com/etam25" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub</a>
+            </div>
+            <span class="intro-email">elodiet@bu.edu</span>
+          </div>
+        </article>
+
+        <section class="home-column section-block">
+          <h2>Past Experience</h2>
+          <div class="exp-list">
+            <article class="exp-row">
+              <div class="exp-head">
+                <span class="org-mark" aria-hidden="true">ML</span>
+                <div>
+                  <h3>Melcher Lab, Stanford Medicine</h3>
+                  <p class="exp-role">Software &amp; ML Research</p>
+                </div>
+              </div>
+              <div class="exp-body">
+                <p>Building software that helps liver surgery patients recover by connecting their clinical data and surgical notes to real outcomes.</p>
+                <ul>
+                  <li>Developing an iOS app that uses patient data to predict short- and long-term surgical outcomes, so care teams can head off complications early.</li>
+                  <li>Owned data normalization: turning heterogeneous patient records and free-text surgery notes into a consistent dataset a model can learn from.</li>
+                  <li>Training an ML model on historical recovery trends that will predict how a new patient is likely to recover.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="exp-row">
+              <div class="exp-head">
+                <span class="org-mark" aria-hidden="true">IoT</span>
+                <div>
+                  <h3>Smart Home IoT</h3>
+                  <p class="exp-role">Prototyping Consultant</p>
+                </div>
+              </div>
+              <div class="exp-body">
+                <p>Designed the front end in Figma and built a working stub application to prototype a connected-home product.</p>
+              </div>
+            </article>
+            <article class="exp-row">
+              <div class="exp-head">
+                <span class="org-mark" aria-hidden="true">Art</span>
+                <div>
+                  <h3>Not-for-Profit Art Store</h3>
+                  <p class="exp-role">Founder &amp; Artist</p>
+                </div>
+              </div>
+              <div class="exp-body">
+                <p>Painted and sold original watercolor and oil works, with proceeds going to a non-profit.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="home-column section-block" id="classes">
+          <h2>Some Classes</h2>
+          <div class="course-columns">
+            <div>
+              <p class="course-group">Computer Science</p>
+              <ul class="course-list">
+                <li><span class="course-code">CS 131</span><span>Combinatorial Structures</span></li>
+                <li><span class="course-code">CS 210</span><span>Computational Systems</span></li>
+                <li><span class="course-code">CS 237</span><span>Probability in Computing</span></li>
+                <li><span class="course-code">CS 330</span><span>Analysis of Algorithms</span></li>
+                <li><span class="course-code">CS 350</span><span>Fundamentals of Computing Systems</span></li>
+                <li><span class="course-code">CS 391</span><span>Topics in Computer Science</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="course-group">Economics</p>
+              <ul class="course-list">
+                <li><span class="course-code">EC 101</span><span>Intro to Microeconomic Analysis</span></li>
+                <li><span class="course-code">EC 102</span><span>Intro to Macroeconomic Analysis</span></li>
+                <li><span class="course-code">EC 221</span><span>Intermediate Microeconomic Theory</span></li>
+                <li><span class="course-code">EC 223</span><span>Statistical Analysis</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="work-browser" id="research-list" data-work-browser>
+        <span id="all-projects" aria-hidden="true"></span>
+        <div class="work-tabs" role="tablist" aria-label="Browse projects and research">
+          <button type="button" class="work-tab is-active" id="work-tab-projects" role="tab"
+                  aria-controls="work-panel-projects" aria-selected="true" data-tab="projects">Projects</button>
+          <button type="button" class="work-tab" id="work-tab-research" role="tab"
+                  aria-controls="work-panel-research" aria-selected="false" data-tab="research">Research</button>
+        </div>
+
+        <section class="work-panel is-active" id="work-panel-projects" role="tabpanel"
+                 aria-labelledby="work-tab-projects" data-tab-panel="projects">
+          <div class="work-panel-head">
+            <div>
+              <h2>Projects</h2>
+              <p class="list-intro">Apps, prototypes and side work, from a shipped iOS app to a charity art store.</p>
+            </div>
+            <p class="panel-count" aria-live="polite" data-archive-count>4 projects</p>
+          </div>
+          <div class="project-filter-bar" role="toolbar" aria-label="Project filters">
+            <button type="button" class="project-filter is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="project-filter" data-filter="software" aria-pressed="false">Software</button>
+            <button type="button" class="project-filter" data-filter="design" aria-pressed="false">Design</button>
+            <button type="button" class="project-filter" data-filter="community" aria-pressed="false">Community</button>
+          </div>
+          <div data-project-archive>
+            <article class="work-card project-card" data-groups="software">
+              <a href="/" class="work-card-body">
+                <div class="project-link-top">
+                  <span class="project-type">iOS</span>
+                  <span class="project-type">Highlight</span>
+                </div>
+                <h3 class="work-card-title">Compuesto: Bike Maintenance Tracker -&gt;</h3>
+                <p class="work-card-summary">An iOS app for keeping track of bike maintenance. Riders log their bikes and components, rides sync in from Strava, and the app notifies them when a part is due for service based on ride mileage and time.</p>
+                <ul class="work-card-points">
+                  <li>Integrated with Strava to import rides automatically</li>
+                  <li>Maintenance alerts driven by both distance ridden and time since last service</li>
+                  <li>Push notifications to riders through Apple Push Notification service (APNs)</li>
+                  <li>Serverless back end on AWS Lambda with MongoDB, deployed on Netlify</li>
+                </ul>
+                <span class="project-tech">Swift, SwiftData, SwiftUI, Strava API, APNs, AWS Lambda, MongoDB, Netlify</span>
+              </a>
+            </article>
+            <article class="work-card project-card" data-groups="software">
+              <div class="work-card-body">
+                <div class="project-link-top">
+                  <span class="project-type">Fintech &middot; In Progress</span>
+                </div>
+                <h3 class="work-card-title">Stock Tracking App</h3>
+                <p class="work-card-summary">A visualization tool for discovering stocks and following the ones you care about, with planned AI-based recommendations that suggest what to look at next.</p>
+                <span class="project-tech">Data visualization, market data, AI recommendations (planned)</span>
+              </div>
+            </article>
+            <article class="work-card project-card" data-groups="software design">
+              <div class="work-card-body">
+                <div class="project-link-top">
+                  <span class="project-type">IoT</span>
+                  <span class="project-type">Consulting</span>
+                </div>
+                <h3 class="work-card-title">Smart Home App Prototype</h3>
+                <p class="work-card-summary">Prototyping consulting for an IoT home application: designed the interface in Figma, then built a stub application so the flows could be clicked through and tested before the hardware integration existed.</p>
+                <span class="project-tech">Figma, front-end prototyping, IoT</span>
+              </div>
+            </article>
+            <article class="work-card project-card" data-groups="design community">
+              <div class="work-card-body">
+                <div class="project-link-top">
+                  <span class="project-type">Art</span>
+                  <span class="project-type">Non-profit</span>
+                </div>
+                <h3 class="work-card-title">Not-for-Profit Art Store</h3>
+                <p class="work-card-summary">Created and sold original watercolor and oil paintings, donating the proceeds to a non-profit.</p>
+                <span class="project-tech">Watercolor, oil painting</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="work-panel" id="work-panel-research" role="tabpanel"
+                 aria-labelledby="work-tab-research" data-tab-panel="research" hidden>
+          <div class="work-panel-head">
+            <div>
+              <h2>Research</h2>
+              <p class="list-intro">Clinical machine learning for surgical recovery.</p>
+            </div>
+            <p class="panel-count">1 item</p>
+          </div>
+          <article class="work-card">
+            <div class="work-card-body">
+              <div class="project-link-top">
+                <span class="project-type">Medical AI</span>
+                <span class="project-type">iOS</span>
+              </div>
+              <h3 class="work-card-title">Predicting Liver Surgery Recovery &middot; Melcher Lab, Stanford</h3>
+              <p class="work-card-summary">Associating patient data and surgery notes with outcomes to predict short- and long-term recovery after liver surgery, and surfacing those predictions in an iOS app to help minimize complications.</p>
+              <ul class="work-card-points">
+                <li>Data normalization across patient records and surgical notes</li>
+                <li>ML model trained on historical recovery trends</li>
+                <li>iOS app that puts outcome predictions in front of patients and care teams</li>
+              </ul>
+              <span class="project-tech">Swift, iOS, machine learning, clinical data</span>
+            </div>
+          </article>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-shell">
+      <p class="copyright">&copy; 2026 Elodie Tam</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const archive = document.querySelector("[data-project-archive]");
+      const countEl = document.querySelector("[data-archive-count]");
+      const filters = Array.from(document.querySelectorAll(".project-filter"));
+      const tabs = Array.from(document.querySelectorAll(".work-tab"));
+      const panels = Array.from(document.querySelectorAll("[data-tab-panel]"));
+      if (!archive || !countEl || !tabs.length) return;
+
+      const items = Array.from(archive.querySelectorAll(".project-card"));
+
+      const updateArchive = (filter) => {
+        let visible = 0;
+        items.forEach((item) => {
+          const groups = (item.dataset.groups || "").split(/\s+/);
+          const matches = filter === "all" || groups.includes(filter);
+          item.hidden = !matches;
+          if (matches) visible += 1;
+        });
+        countEl.textContent = `${visible} project${visible === 1 ? "" : "s"}`;
+      };
+
+      const activateTab = (name, updateHash = false) => {
+        tabs.forEach((tab) => {
+          const active = tab.dataset.tab === name;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", String(active));
+        });
+        panels.forEach((panel) => {
+          const active = panel.dataset.tabPanel === name;
+          panel.classList.toggle("is-active", active);
+          panel.hidden = !active;
+        });
+        if (updateHash) {
+          history.replaceState(null, "", name === "research" ? "#research-list" : "#all-projects");
+        }
+      };
+
+      filters.forEach((button) => {
+        button.addEventListener("click", () => {
+          filters.forEach((other) => {
+            const active = other === button;
+            other.classList.toggle("is-active", active);
+            other.setAttribute("aria-pressed", String(active));
+          });
+          updateArchive(button.dataset.filter || "all");
+        });
+      });
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(tab.dataset.tab, true));
+        tab.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+          event.preventDefault();
+          const next = tabs[(index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+          next.focus();
+          activateTab(next.dataset.tab, true);
+        });
+      });
+
+      const syncTabToHash = () => activateTab(location.hash === "#research-list" ? "research" : "projects");
+      window.addEventListener("hashchange", syncTabToHash);
+      updateArchive("all");
+      syncTabToHash();
+    })();
+
+    (() => {
+      const title = document.querySelector("[data-typing-text]");
+      const textNode = title && title.querySelector(".typing-text");
+      const caret = title && title.querySelector(".typing-caret");
+      if (!textNode || !caret) return;
+
+      const fullText = title.dataset.typingText;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        caret.classList.add("is-done");
+        return;
+      }
+
+      textNode.textContent = "";
+      let index = 0;
+      const typeNext = () => {
+        index += 1;
+        textNode.textContent = fullText.slice(0, index);
+        if (index < fullText.length) {
+          setTimeout(typeNext, 85);
+        } else {
+          caret.classList.add("is-done");
+        }
+      };
+      setTimeout(typeNext, 250);
+    })();
+  </script>
+</body>
+</html>
