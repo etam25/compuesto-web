@@ -3,3 +3,7 @@
 
 # Package Files
 node_modules/
+
+# Hugo build output
+/public/
+/resources/_gen/
