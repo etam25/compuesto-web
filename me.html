@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elodie Tam | Portfolio</title>
+  <meta name="description" content="Elodie Tam is a Boston University Computer Science and Economics dual major building iOS apps, healthcare software and data-driven tools." />
+  <meta name="author" content="Elodie Tam" />
+  <meta name="theme-color" content="#fbf8f6" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d6336c'/%3E%3Cstop offset='1' stop-color='%237950f2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="importmap">
+    { "imports": { "three": "./js/vendor/three.module.min.js" } }
+  </script>
+  <style>
+    :root {
+      --bg: #fbf8f6;
+      --surface: #ffffff;
+      --ink: #1f1a24;
+      --soft: #4f4757;
+      --muted: #857c8c;
+      --line: #ece5ea;
+      --line-strong: #dcd2d9;
+      --accent: #d6336c;
+      --accent-2: #7950f2;
+      --strap: #f9d3e0;
+      --tint: rgba(214, 51, 108, 0.06);
+      --tint-strong: rgba(214, 51, 108, 0.12);
+      --shadow: 0 1px 2px rgba(31, 26, 36, 0.04), 0 8px 24px -12px rgba(31, 26, 36, 0.12);
+      --display: "Space Grotesk", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --radius: 14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { overflow-x: clip; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% -10%, rgba(244, 114, 182, 0.16), transparent 36rem),
+        radial-gradient(circle at 92% 8%, rgba(167, 139, 250, 0.14), transparent 30rem),
+        radial-gradient(rgba(31, 26, 36, 0.07) 1px, transparent 1px);
+      background-size: auto, auto, 22px 22px;
+      background-attachment: scroll, scroll, fixed;
+      color: var(--ink);
+      font-family: var(--mono);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    strong { font-weight: 600; color: var(--ink); }
+
+    .container { width: min(1120px, 90vw); margin: 0 auto; }
+
+    .skip-link {
+      position: absolute; top: -100px; left: 1rem;
+      background: var(--ink); color: #fff;
+      padding: 0.55rem 0.8rem; border-radius: 0.4rem; z-index: 10;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    /* ---------- Hero: text on the left, the lanyard badge hanging on the right ---------- */
+    .hero {
+      width: min(1120px, 90vw); margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas: "nav badge" "intro badge";
+      column-gap: clamp(1.5rem, 4vw, 3.5rem);
+      min-height: min(100svh, 940px);
+    }
+
+    .main-nav {
+      grid-area: nav;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 0.75rem 1.5rem; padding: 1.4rem 0 1rem;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; }
+    .brand-text { font-family: var(--display); font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+    .nav-link { font-size: 0.8rem; color: var(--soft); text-decoration: none; }
+    .nav-link:hover, .nav-link:focus-visible { color: var(--accent); }
+
+    .intro { grid-area: intro; align-self: center; padding: 1.5rem 0 3rem; min-width: 0; }
+
+    .eyebrow {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .eyebrow::before {
+      content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%;
+      background: #2fb67c; box-shadow: 0 0 0 4px rgba(47, 182, 124, 0.15);
+    }
+
+    .intro-title {
+      font-family: var(--display);
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.2rem;
+      display: flex; align-items: flex-end; gap: 0.06em; min-height: 1.1em;
+    }
+    .typing-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      padding-bottom: 0.06em;
+    }
+    .typing-caret {
+      width: 0.07em; height: 0.85em; background: var(--accent-2);
+      transform: translateY(-0.1em);
+      animation: caret-blink 0.9s steps(1) infinite;
+    }
+    @keyframes caret-blink { 50% { opacity: 0; } }
+    /* Two seconds after the name is typed, the cursor fades away. */
+    .typing-caret { transition: opacity 0.4s ease; }
+    .typing-caret.is-gone { animation: none; opacity: 0; }
+
+    .intro-copy { color: var(--soft); font-size: 1rem; max-width: 50ch; margin-bottom: 1.1rem; }
+    .intro-now { font-size: 0.93rem; line-height: 1.7; max-width: 60ch; margin-bottom: 0.9rem; color: var(--soft); }
+    .intro-detail { color: var(--muted); font-size: 0.8rem; margin-bottom: 1.6rem; }
+
+    .contact-stack { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.8rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.6rem 1rem; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: var(--surface);
+      font-size: 0.8rem; font-weight: 500; text-decoration: none; color: var(--ink);
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover, .btn:focus-visible { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn.primary:hover, .btn.primary:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .highlight-card {
+      display: grid; gap: 0.4rem; max-width: 36rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); box-shadow: var(--shadow);
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .highlight-card:hover, .highlight-card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+    .highlight-status { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    .highlight-card h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+    .highlight-card p { color: var(--soft); font-size: 0.84rem; }
+
+    .intro-email { display: block; margin-top: 1rem; color: var(--muted); font-size: 0.76rem; }
+
+    /* The badge column runs from the very top of the page so the strap hangs from the edge. */
+    .badge-stage {
+      grid-area: badge;
+      position: relative;
+      min-height: 560px;
+      touch-action: pan-y;
+    }
+    /* The canvas runs on to the right edge of the window (nothing else lives there),
+       so a swinging or thrown badge is not clipped at the column edge. */
+    .lanyard {
+      position: absolute; top: 0; bottom: 0; left: 0;
+      right: calc((100vw - min(1120px, 90vw)) / -2);
+      overflow: hidden;
+    }
+    .lanyard-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    .lanyard-canvas:active { cursor: grabbing; }
+
+    .badge-hint {
+      position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%);
+      font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+      white-space: nowrap; opacity: 0; transition: opacity 0.6s ease 1.2s; pointer-events: none; z-index: 1;
+    }
+    .badge-stage.is-live .badge-hint { opacity: 1; }
+
+    /* Static badge, shown if WebGL or module scripts are unavailable. */
+    .badge-fallback {
+      position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      transition: opacity 0.3s ease;
+    }
+    .badge-fallback::before {
+      content: ""; width: 2.2rem; height: 9rem; border-radius: 0 0 4px 4px;
+      background: repeating-linear-gradient(180deg, var(--strap) 0 12px, #f5c0d3 12px 14px);
+    }
+    .badge-fallback .card {
+      width: 15rem; padding: 1rem 1rem 1.1rem; margin-top: -0.4rem;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      box-shadow: 0 24px 48px -20px rgba(31, 26, 36, 0.3);
+      transform: rotate(-3deg);
+    }
+    .badge-fallback img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; display: block; }
+    .badge-fallback .card-name { font-family: var(--display); font-weight: 700; font-size: 1.35rem; margin-top: 0.7rem; letter-spacing: -0.02em; }
+    .badge-fallback .card-role { font-size: 0.72rem; color: var(--muted); }
+    .js .badge-fallback { opacity: 0; }
+    .js .badge-stage.is-fallback .badge-fallback { opacity: 1; }
+
+    /* ---------- Sections ---------- */
+    main { padding-bottom: 2rem; }
+    .section { padding: 3.2rem 0 1rem; scroll-margin-top: 1rem; }
+    .section-head { display: flex; align-items: baseline; gap: 0.9rem; margin-bottom: 1.4rem; }
+    .section-index { font-size: 0.74rem; color: var(--accent); letter-spacing: 0.06em; }
+    .section-head h2 {
+      font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 600; letter-spacing: -0.03em; line-height: 1.1;
+    }
+    .section-head p { color: var(--muted); font-size: 0.8rem; margin-left: auto; text-align: right; max-width: 40ch; }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+
+    /* Projects / research browser */
+    .work-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.8rem 1.5rem; margin-bottom: 1rem;
+    }
+    .work-tabs {
+      display: inline-flex; padding: 0.25rem; gap: 0.25rem;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    }
+    .work-tab {
+      border: 0; background: transparent; color: var(--soft); cursor: pointer;
+      padding: 0.45rem 0.95rem; border-radius: 999px;
+      font: inherit; font-size: 0.8rem; font-weight: 500; line-height: 1;
+    }
+    .work-tab:hover, .work-tab:focus-visible { color: var(--ink); outline: none; background: var(--tint); }
+    .work-tab.is-active { background: var(--ink); color: #fff; }
+
+    .project-filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .project-filter {
+      border: 1px solid var(--line-strong); background: transparent; color: var(--soft);
+      padding: 0.35rem 0.7rem; border-radius: 999px;
+      font: inherit; font-size: 0.74rem; line-height: 1; cursor: pointer;
+    }
+    .project-filter:hover, .project-filter:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+    .project-filter.is-active { background: var(--tint-strong); border-color: var(--accent); color: var(--accent); }
+
+    .work-panel[hidden] { display: none !important; }
+    .panel-meta { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.9rem; }
+    .list-intro { color: var(--muted); font-size: 0.8rem; max-width: 60ch; }
+    .panel-count { color: var(--muted); font-size: 0.76rem; white-space: nowrap; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .work-card[hidden] { display: none; }
+    .work-card-body {
+      height: 100%;
+      display: flex; flex-direction: column; gap: 0.6rem;
+      padding: 1.2rem 1.25rem 1.3rem;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-decoration: none; color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    a.work-card-body:hover, a.work-card-body:focus-visible { border-color: var(--accent); transform: translateY(-2px); outline: none; }
+    a.work-card-body:hover .work-card-title { color: var(--accent); }
+    .work-card.is-featured { grid-column: 1 / -1; }
+    .work-card.is-featured .work-card-body { background: linear-gradient(135deg, #fff 55%, #fdf0f5); }
+    .project-link-top { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .project-type {
+      font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent); background: var(--tint); padding: 0.2rem 0.5rem; border-radius: 999px;
+    }
+    .work-card-title { font-family: var(--display); font-size: 1.1rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+    .work-card-summary { color: var(--soft); font-size: 0.82rem; line-height: 1.6; }
+    .work-card-points { margin-left: 1rem; color: var(--soft); font-size: 0.79rem; line-height: 1.5; display: grid; gap: 0.2rem; }
+    .project-tech { margin-top: auto; padding-top: 0.4rem; color: var(--muted); font-size: 0.74rem; line-height: 1.5; border-top: 1px dashed var(--line); }
+
+    /* Experience timeline */
+    .exp-list { display: grid; gap: 1rem; }
+    .exp-row {
+      display: grid;
+      grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 2fr);
+      column-gap: clamp(1.5rem, 4vw, 3rem); row-gap: 0.75rem;
+      padding: 1.3rem 1.35rem;
+    }
+    .exp-head { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.85rem; align-items: start; }
+    .exp-head h3 { font-family: var(--display); font-size: 1.02rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+    .exp-role { color: var(--accent); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.3rem; }
+    .exp-meta { color: var(--muted); font-size: 0.74rem; margin-top: 0.2rem; }
+    .exp-body { color: var(--soft); font-size: 0.86rem; line-height: 1.65; max-width: 68ch; }
+    .exp-body ul { margin: 0.6rem 0 0 1.1rem; display: grid; gap: 0.35rem; font-size: 0.83rem; }
+    .org-mark {
+      width: 3rem; height: 3rem; border-radius: 0.8rem;
+      display: grid; place-items: center;
+      background: var(--tint); color: var(--accent);
+      font-size: 0.78rem; font-weight: 600;
+    }
+
+    .inline-link { color: var(--ink); text-decoration: underline 1px; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+    .inline-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+    /* Education, skills, courses */
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .two-col .panel { padding: 1.2rem 1.35rem 0.6rem; }
+    .two-col .panel > h3 {
+      font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;
+      padding-bottom: 0.6rem; border-bottom: 1px solid var(--line);
+    }
+    .course-list { list-style: none; }
+    .course-list li {
+      display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem;
+      padding: 0.6rem 0; font-size: 0.85rem; color: var(--soft);
+    }
+    .course-list li + li { border-top: 1px dashed var(--line); }
+    .course-code { color: var(--accent-2); font-size: 0.76rem; padding-top: 0.1rem; }
+
+    footer { padding: 2rem 0 2.5rem; }
+    .footer-shell {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1.5rem;
+      border-top: 1px solid var(--line); padding-top: 1rem;
+      color: var(--muted); font-size: 0.78rem;
+    }
+    .footer-shell a { color: var(--soft); text-decoration: none; }
+    .footer-shell a:hover { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      .exp-row { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        grid-template-areas: "nav" "badge" "intro";
+        min-height: 0;
+      }
+      .main-nav { flex-direction: column; align-items: flex-start; }
+      .badge-stage { min-height: 520px; margin: 0 -5vw; }
+      .lanyard { right: 0; }
+      .intro { padding-top: 0.5rem; }
+      .two-col { grid-template-columns: 1fr; }
+      .section-head { flex-wrap: wrap; }
+      .section-head p { margin-left: 0; text-align: left; flex-basis: 100%; }
+      .panel-meta { flex-direction: column; gap: 0.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .typing-caret { animation: none; }
+      .highlight-card, .btn, .work-card-body { transition: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="hero" id="contact">
+    <nav class="main-nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Go to top">
+        <span class="brand-text">Elodie Tam</span>
+      </a>
+      <div class="nav-links">
+        <a href="#all-projects" class="nav-link">Projects</a>
+        <a href="#research-list" class="nav-link">Research</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#classes" class="nav-link">Courses</a>
+      </div>
+    </nav>
+
+    <div class="intro">
+      <p class="eyebrow">Boston University &middot; CS + Economics &middot; Class of 2028</p>
+      <h1 class="intro-title" data-typing-text="Elodie Tam" aria-label="Elodie Tam">
+        <span class="typing-text" aria-hidden="true">Elodie Tam</span><span class="typing-caret" aria-hidden="true"></span>
+      </h1>
+      <p class="intro-copy">
+        Boston University Computer Science + Economics dual major, Class of 2028 | iOS, macOS and ML for healthcare, smart homes and cycling
+      </p>
+      <p class="intro-now">
+        <strong>Currently:</strong> researching ML and designing iOS for patient and surgeon digital twins at Stanford's Melcher Lab, and building a macOS smart home dashboard for a stealth startup. Creator of <a href="./" class="inline-link">Compuesto</a>, an iOS app that tells cyclists when their bike needs service.
+      </p>
+      <p class="intro-detail">Boston, MA / Palo Alto, CA</p>
+
+      <div class="contact-stack">
+        <a href="mailto:elodie@elodietam.com" class="btn primary">Email me</a>
+        <a href="Elodie-Tam-Resume.pdf?v=2026-12b" target="_blank" rel="noopener noreferrer" class="btn">Resume</a>
+        <a href="https://github.com/etam25" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+        <a href="https://www.linkedin.com/in/elodie-tam/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+      </div>
+
+      <a href="./" class="highlight-card">
+        <span class="highlight-status">Live on the App Store</span>
+        <h3>Compuesto -&gt;</h3>
+        <p>An iOS app that tracks every bike, component and ride, imports mileage from Strava, and sends a push notification when a chain, tire or battery is due for maintenance.</p>
+      </a>
+      <span class="intro-email">elodie@elodietam.com &middot; <a href="https://apple.co/3LMcKIj" target="_blank" rel="noopener noreferrer" class="inline-link">Compuesto on the App Store -&gt;</a></span>
+    </div>
+
+    <div class="badge-stage" id="badge" data-lanyard>
+      <p class="sr-only">An interactive ID badge for Elodie Tam hangs from a lanyard; drag it, throw it, or click it to flip it over.</p>
+      <div class="badge-fallback" aria-hidden="true">
+        <div class="card">
+          <img src="elodie2.jpg" alt="" width="560" height="700" />
+          <p class="card-name">Elodie Tam</p>
+          <p class="card-role">CS + Economics &middot; BU '28</p>
+        </div>
+      </div>
+      <div class="lanyard-mount" data-lanyard-mount>
+        <p class="badge-hint" aria-hidden="true">Drag &middot; throw &middot; click to flip</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+
+      <section class="section" id="research-list" data-work-browser>
+        <span id="all-projects" aria-hidden="true"></span>
+        <div class="section-head">
+          <span class="section-index">01</span>
+          <h2>Work</h2>
+        </div>
+
+        <div class="work-toolbar">
+          <div class="work-tabs" role="tablist" aria-label="Browse projects and research">
+            <button type="button" class="work-tab is-active" id="work-tab-projects" role="tab"
+                    aria-controls="work-panel-projects" aria-selected="true" data-tab="projects">Projects</button>
+            <button type="button" class="work-tab" id="work-tab-research" role="tab"
+                    aria-controls="work-panel-research" aria-selected="false" data-tab="research">Research</button>
+          </div>
+        </div>
+
+        <section class="work-panel is-active" id="work-panel-projects" role="tabpanel"
+                 aria-labelledby="work-tab-projects" data-tab-panel="projects">
+          <div class="panel-meta">
+            <p class="panel-count" aria-live="polite" data-archive-count>5 projects</p>
+          </div>
+          <div class="project-filter-bar" role="toolbar" aria-label="Project filters" style="margin-bottom: 1rem;">
+            <button type="button" class="project-filter is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="project-filter" data-filter="software" aria-pressed="false">Software</button>
+            <button type="button" class="project-filter" data-filter="design" aria-pressed="false">Design</button>
+            <button type="button" class="project-filter" data-filter="hardware" aria-pressed="false">Hardware</button>
+            <button type="button" class="project-filter" data-filter="community" aria-pressed="false">Community</button>
+          </div>
+          <div class="card-grid" data-project-archive>
+            <article class="work-card project-card is-featured" data-groups="software">
+              <a href="./" class="work-card-body">
+                <div class="project-link-top">
+                  <span class="project-type">iOS</span>
+                </div>
+                <h3 class="work-card-title">Compuesto: Bike Maintenance Tracker -&gt;</h3>
+                <p class="work-card-summary">An iOS app for keeping track of bike maintenance. Riders log their bikes and components, rides sync in from Strava, and the app notifies them when a part is due for service based on ride mileage and time.</p>
+                <ul class="work-card-points">
+                  <li>Integrated with Strava to import rides automatically</li>
+                  <li>Maintenance alerts driven by both distance ridden and time since last service</li>
+                  <li>Push notifications to riders through Apple Push Notification service (APNs)</li>
+                  <li>Serverless back end on AWS Lambda with MongoDB, deployed on Netlify</li>
+                </ul>
+                <span class="project-tech">Swift, SwiftData, SwiftUI, Strava API, APNs, AWS Lambda, MongoDB, Netlify, Xcode Cloud CI</span>
+              </a>
+            </article>
+            <article class="work-card project-card" data-groups="software design">
+              <div class="work-card-body">
+                <div class="project-link-top">
+                  <span class="project-type">macOS</span>
+                  <span class="project-type">Contract</span>
+                </div>
+                <h3 class="work-card-title">Smart Home Control Dashboard</h3>
+                <p class="work-card-summary">A prototype macOS app for a stealth startup that monitors and controls a whole smart home (weather, solar, sensors, lights, heaters, irrigation, cameras and music) from one dashboard. Designed in Figma, then built in SwiftUI against a mocked device system.</p>
+                <span class="project-tech">Swift, SwiftUI, macOS, Figma, Swift Charts, system mocking</span>
+              </div>
+            </article>
+            <article class="work-card project-card" data-groups="software">
+              <div class="work-card-body">
+                <div class="project-link-top">
+                  <span class="project-type">Fintech &middot; In Progress</span>
+                </div>
+                <h3 class="work-card-title">Stock Tracking App</h3>
+                <p class="work-card-summary">A visualization tool for discovering stocks and following the ones you care about, with planned AI-based recommendations that suggest what to look at next.</p>
+                <span class="project-tech">Data visualization, market data, AI recommendations (planned)</span>
+              </div>
+            </article>
+            <article class="work-card project-card" data-groups="hardware">
+              <a href="https://www.youtube.com/watch?v=fPkB9qx3avI" target="_blank" rel="noopener noreferrer" class="work-card-body">
+                <div class="project-link-top">
+                  <span class="project-type">Installation</span>
+                  <span class="project-type">Burning Man 2023</span>
+                </div>
+                <h3 class="work-card-title">Unfolding Humanity: Phoenix (build video) -&gt;</h3>
+                <p class="work-card-summary">A large-scale installation about unsolved problems in mathematics and physics, built with a University of San Diego team. I wired LEDs for its 17,000-LED display and helped build several panels.</p>
+                <span class="project-tech">LED wiring, electrical engineering, mechanical fabrication</span>
+              </a>
+            </article>
+            <article class="work-card project-card" data-groups="design community">
+              <a href="https://www.etsy.com/shop/artAwareness" target="_blank" rel="noopener noreferrer" class="work-card-body">
+                <div class="project-link-top">
+                  <span class="project-type">Art</span>
+                  <span class="project-type">Charity</span>
+                </div>
+                <h3 class="work-card-title">Art for Awareness -&gt;</h3>
+                <p class="work-card-summary">Painted original watercolor and oil works and sold them on Etsy in support of the Black Lives Matter movement, donating all proceeds to charity.</p>
+                <span class="project-tech">Watercolor, oil painting, Etsy, Instagram</span>
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <section class="work-panel" id="work-panel-research" role="tabpanel"
+                 aria-labelledby="work-tab-research" data-tab-panel="research" hidden>
+          <div class="panel-meta">
+            <p class="list-intro">Clinical machine learning and environmental biotechnology.</p>
+            <p class="panel-count">2 items</p>
+          </div>
+          <div class="card-grid">
+            <article class="work-card">
+              <div class="work-card-body">
+                <div class="project-link-top">
+                  <span class="project-type">Medical AI</span>
+                  <span class="project-type">iOS</span>
+                </div>
+                <h3 class="work-card-title">Digital Twins for Liver Transplant Recovery &middot; Melcher Lab, Stanford</h3>
+                <p class="work-card-summary">Patient and surgeon digital twins that link clinical data and surgery notes to outcomes, predicting surgical results and monitoring recovery after a liver transplant through an iOS app.</p>
+                <ul class="work-card-points">
+                  <li>ML methods for forecasting complications, symptom progression and recovery trajectories</li>
+                  <li>Data normalization across patient records and surgical notes</li>
+                  <li>Python back end with SQL data modeling, hosted on GCP</li>
+                </ul>
+                <span class="project-tech">Swift, iOS, Python, SQL, GCP, machine learning, clinical data</span>
+              </div>
+            </article>
+            <article class="work-card">
+              <div class="work-card-body">
+                <div class="project-link-top">
+                  <span class="project-type">Biotech</span>
+                </div>
+                <h3 class="work-card-title">PFOS Prevalence in the Bay Area &middot; Snyder Lab, Stanford</h3>
+                <p class="work-card-summary">Researched how widespread perfluorooctanesulfonic acid (PFOS), a persistent "forever chemical", is across the Bay Area.</p>
+                <span class="project-tech">Environmental health, biotechnology</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="section-head">
+          <span class="section-index">02</span>
+          <h2>Experience</h2>
+        </div>
+        <div class="exp-list">
+          <article class="exp-row panel">
+            <div class="exp-head">
+              <span class="org-mark" aria-hidden="true">ML</span>
+              <div>
+                <h3>Melcher Lab, Stanford University</h3>
+                <p class="exp-role">ML Researcher &amp; iOS Designer</p>
+                <p class="exp-meta">May 2026 – Present &middot; Part-time</p>
+              </div>
+            </div>
+            <div class="exp-body">
+              <p>Full-stack and machine learning work on a clinical platform that helps patients recover from liver transplants. The platform builds digital twins of patients and surgeons, linking each patient's data and surgical notes to the outcomes that followed, so care teams get an earlier, data-backed read on how recovery is likely to go.</p>
+              <ul>
+                <li>Designing the iOS app that brings those digital twins to patients and surgeons, predicting surgical outcomes and monitoring recovery after the operation.</li>
+                <li>Researching ML methods for forecasting complications, symptom progression and each patient's individual recovery trajectory, using historical recovery trends.</li>
+                <li>Full-stack engineering: a Python back end, patient and outcome data modeled in SQL, and services hosted on Google Cloud Platform (GCP), connecting the app, the data pipeline and the models end to end.</li>
+                <li>Responsible for data normalization: reconciling inconsistent patient records and free-text surgery notes into one clean dataset that analysis and modeling can trust.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="exp-row panel">
+            <div class="exp-head">
+              <span class="org-mark" aria-hidden="true">IoT</span>
+              <div>
+                <h3>Stealth Startup</h3>
+                <p class="exp-role">macOS Contract Engineer</p>
+                <p class="exp-meta">May 2025 – Present &middot; Remote</p>
+              </div>
+            </div>
+            <div class="exp-body">
+              <p>Built a prototype macOS shell application for an external engineering team: one central dashboard that monitors and manages a whole smart home, including weather, solar, sensors, lights, heaters, irrigation, cameras and music. I took it through the full lifecycle, from wireframes to a working SwiftUI app.</p>
+              <ul>
+                <li>Rapid, iterative design using Figma: built wireframes from the product requirements document, then refined the UX in short cycles with the product team.</li>
+                <li>Mocked the complex system of devices and sensors behind the dashboard with Swift tools, so the interface could be tested end to end without the real hardware in place.</li>
+                <li>Developed modular SwiftUI views for real-time data, with zoomable, scrollable charts for temperature, air quality and system usage.</li>
+                <li>Engineered a flexible UI that scales to any number of devices, with both whole-home and per-room views, collapsible panels and interactive widgets.</li>
+                <li>Followed macOS best practices: resizable windows, custom state-driven navigation, state shared across views, and a layout that feels native to the Mac.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="exp-row panel">
+            <div class="exp-head">
+              <span class="org-mark" aria-hidden="true">iOS</span>
+              <div>
+                <h3>Compuesto</h3>
+                <p class="exp-role">Software Developer &middot; Self-employed</p>
+                <p class="exp-meta">May 2022 – Jun 2025</p>
+              </div>
+            </div>
+            <div class="exp-body">
+              <p>Designed, built and shipped <a href="./" class="inline-link">Compuesto</a>, an iOS app that helps cyclists keep track of when their bikes need maintenance. It is live on the App Store.</p>
+              <ul>
+                <li>Imports rides from Strava and tracks wear on every component by mileage and time, then sends a push notification when a part is due for service.</li>
+                <li>Built in modern Swift with SwiftData, on a serverless back end of AWS Lambda functions and a MongoDB cloud database, deployed on Netlify.</li>
+                <li>Shipped regular releases to the App Store through a continuous integration pipeline on Xcode Cloud.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="exp-row panel">
+            <div class="exp-head">
+              <span class="org-mark" aria-hidden="true">Bio</span>
+              <div>
+                <h3>Snyder Lab, Stanford</h3>
+                <p class="exp-role">Biotechnology Intern</p>
+                <p class="exp-meta">Aug 2023 – May 2024 &middot; Stanford, CA</p>
+              </div>
+            </div>
+            <div class="exp-body">
+              <p>Researched how widespread perfluorooctanesulfonic acid (PFOS), a persistent "forever chemical", is across the Bay Area.</p>
+            </div>
+          </article>
+          <article class="exp-row panel">
+            <div class="exp-head">
+              <span class="org-mark" aria-hidden="true">LED</span>
+              <div>
+                <h3>University of San Diego</h3>
+                <p class="exp-role">Engineer, Unfolding Humanity: Phoenix</p>
+                <p class="exp-meta">Jun 2023 – Aug 2023 &middot; San Diego, CA</p>
+              </div>
+            </div>
+            <div class="exp-body">
+              <p>Joined the team behind Unfolding Humanity, a large-scale art installation that calls attention to unsolved problems in mathematics and physics, presented at Burning Man 2023.</p>
+              <ul>
+                <li>Wired LEDs for a display of 17,000 of them.</li>
+                <li>Helped build several of the structure's panels, which appear in the <a href="https://www.youtube.com/watch?v=fPkB9qx3avI" target="_blank" rel="noopener noreferrer" class="inline-link">build video</a>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="leadership">
+        <div class="section-head">
+          <span class="section-index">03</span>
+          <h2>Leadership &amp; Service</h2>
+        </div>
+        <div class="exp-list">
+          <article class="exp-row panel">
+            <div class="exp-head">
+              <span class="org-mark" aria-hidden="true">Art</span>
+              <div>
+                <h3>Art for Awareness</h3>
+                <p class="exp-role">Founder &amp; Artist</p>
+                <p class="exp-meta">Sep 2020 – Jun 2023 &middot; Palo Alto, CA</p>
+              </div>
+            </div>
+            <div class="exp-body">
+              <p>As an art student at Menlo School, I started a charity project to support the Black Lives Matter movement with my own artwork.</p>
+              <ul>
+                <li>Painted original watercolor and oil works and sold them on <a href="https://www.etsy.com/shop/artAwareness" target="_blank" rel="noopener noreferrer" class="inline-link">Etsy</a>.</li>
+                <li>Promoted the shop and its cause on Instagram.</li>
+                <li>Donated all proceeds to charity.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="exp-row panel">
+            <div class="exp-head">
+              <span class="org-mark" aria-hidden="true">VEX</span>
+              <div>
+                <h3>Menlo Robotics (VEX)</h3>
+                <p class="exp-role">Team Lead &amp; Mechanical Engineer</p>
+                <p class="exp-meta">Aug 2022 – May 2023 &middot; Atherton, CA</p>
+              </div>
+            </div>
+            <div class="exp-body">
+              <p>Led Menlo School's VEX robotics team for the season while serving as one of its mechanical engineers.</p>
+            </div>
+          </article>
+          <article class="exp-row panel">
+            <div class="exp-head">
+              <span class="org-mark" aria-hidden="true">STEM</span>
+              <div>
+                <h3>Stanford VMware Women's Leadership Innovation Lab</h3>
+                <p class="exp-role">Seeds of Change Intern</p>
+                <p class="exp-meta">Aug 2021 – Jun 2022 &middot; Remote</p>
+              </div>
+            </div>
+            <div class="exp-body">
+              <p>Intern in Stanford's Seeds of Change program, which develops leadership skills in young women pursuing STEM.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="education">
+        <div class="section-head">
+          <span class="section-index">04</span>
+          <h2>Education &amp; Skills</h2>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Education</h3>
+            <ul class="course-list">
+              <li><span class="course-code">2024–28</span><span><strong>Boston University</strong><br />Computer Science + Economics</span></li>
+              <li><span class="course-code">2020–24</span><span><strong>Menlo School</strong><br />Atherton, CA</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Skills &amp; Certifications</h3>
+            <ul class="course-list">
+              <li><span class="course-code">Skills</span><span>iOS &amp; macOS development (Swift, SwiftUI, SwiftData), machine learning, Python, SQL, cloud back ends (AWS Lambda, GCP, MongoDB), continuous integration, Figma</span></li>
+              <li><span class="course-code">Cert.</span><span>IRB BioMed / Good Clinical Practice (GCP) Research, All Medical Investigators and Staff</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="classes">
+        <div class="section-head">
+          <span class="section-index">05</span>
+          <h2>Completed Courses</h2>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Computer Science</h3>
+            <ul class="course-list">
+              <li><span class="course-code">CS 131</span><span>Combinatorial Structures</span></li>
+              <li><span class="course-code">CS 210</span><span>Computational Systems</span></li>
+              <li><span class="course-code">CS 237</span><span>Probability in Computing</span></li>
+              <li><span class="course-code">CS 330</span><span>Analysis of Algorithms</span></li>
+              <li><span class="course-code">CS 350</span><span>Fundamentals of Computing Systems</span></li>
+              <li><span class="course-code">CS 391</span><span>Topics in Computer Science</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Economics</h3>
+            <ul class="course-list">
+              <li><span class="course-code">EC 101</span><span>Intro to Microeconomic Analysis</span></li>
+              <li><span class="course-code">EC 102</span><span>Intro to Macroeconomic Analysis</span></li>
+              <li><span class="course-code">EC 221</span><span>Intermediate Microeconomic Theory</span></li>
+              <li><span class="course-code">EC 223</span><span>Statistical Analysis</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-shell">
+      <p>&copy; 2026 Elodie Tam</p>
+      <p><a href="mailto:elodie@elodietam.com">Email</a> &middot; <a href="https://github.com/etam25" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://www.linkedin.com/in/elodie-tam/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &middot; <a href="#top">Back to top &uarr;</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const archive = document.querySelector("[data-project-archive]");
+      const countEl = document.querySelector("[data-archive-count]");
+      const filters = Array.from(document.querySelectorAll(".project-filter"));
+      const tabs = Array.from(document.querySelectorAll(".work-tab"));
+      const panels = Array.from(document.querySelectorAll("[data-tab-panel]"));
+      if (!archive || !countEl || !tabs.length) return;
+
+      const items = Array.from(archive.querySelectorAll(".project-card"));
+
+      const updateArchive = (filter) => {
+        let visible = 0;
+        items.forEach((item) => {
+          const groups = (item.dataset.groups || "").split(/\s+/);
+          const matches = filter === "all" || groups.includes(filter);
+          item.hidden = !matches;
+          if (matches) visible += 1;
+        });
+        countEl.textContent = `${visible} project${visible === 1 ? "" : "s"}`;
+      };
+
+      const activateTab = (name, updateHash = false) => {
+        tabs.forEach((tab) => {
+          const active = tab.dataset.tab === name;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", String(active));
+        });
+        panels.forEach((panel) => {
+          const active = panel.dataset.tabPanel === name;
+          panel.classList.toggle("is-active", active);
+          panel.hidden = !active;
+        });
+        if (updateHash) {
+          history.replaceState(null, "", name === "research" ? "#research-list" : "#all-projects");
+        }
+      };
+
+      filters.forEach((button) => {
+        button.addEventListener("click", () => {
+          filters.forEach((other) => {
+            const active = other === button;
+            other.classList.toggle("is-active", active);
+            other.setAttribute("aria-pressed", String(active));
+          });
+          updateArchive(button.dataset.filter || "all");
+        });
+      });
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(tab.dataset.tab, true));
+        tab.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+          event.preventDefault();
+          const next = tabs[(index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+          next.focus();
+          activateTab(next.dataset.tab, true);
+        });
+      });
+
+      const syncTabToHash = () => activateTab(location.hash === "#research-list" ? "research" : "projects");
+      window.addEventListener("hashchange", syncTabToHash);
+      updateArchive("all");
+      syncTabToHash();
+    })();
+
+    (() => {
+      const title = document.querySelector("[data-typing-text]");
+      const textNode = title && title.querySelector(".typing-text");
+      const caret = title && title.querySelector(".typing-caret");
+      if (!textNode || !caret) return;
+
+      const fullText = title.dataset.typingText;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        caret.classList.add("is-gone");
+        return;
+      }
+
+      textNode.textContent = "";
+      let index = 0;
+      const typeNext = () => {
+        index += 1;
+        textNode.textContent = fullText.slice(0, index);
+        if (index < fullText.length) {
+          setTimeout(typeNext, 85);
+        } else {
+          setTimeout(() => caret.classList.add("is-gone"), 2000);
+        }
+      };
+      setTimeout(typeNext, 250);
+    })();
+
+    // If the 3D badge has not come up within a few seconds (no WebGL, blocked module
+    // scripts, slow network), show the static badge instead.
+    setTimeout(() => {
+      const stage = document.querySelector("[data-lanyard]");
+      if (stage && !stage.classList.contains("is-live")) stage.classList.add("is-fallback");
+    }, 4000);
+  </script>
+
+  <script type="module">
+    import { mountLanyard } from "./js/lanyard.js";
+
+    const stage = document.querySelector("[data-lanyard]");
+    const PHOTO = "elodie2.jpg";
+    const INK = "#1f1a24";
+    const MUTED = "#857c8c";
+    const ROSE = "#d6336c";
+    const VIOLET = "#7950f2";
+
+    const loadImage = (src) => new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+
+    const roundRect = (ctx, x, y, w, h, r) => {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    };
+
+    const spaced = (ctx, value) => { if ("letterSpacing" in ctx) ctx.letterSpacing = value; };
+
+    // Card faces are 1024 x 1440 (the badge's 1.6 x 2.25 proportions). The top ~170px
+    // holds the clip slot, so nothing important is drawn there.
+    const drawFront = (photo) => {
+      const W = 1024, H = 1440;
+      const canvas = Object.assign(document.createElement("canvas"), { width: W, height: H });
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.font = "500 30px 'IBM Plex Mono'";
+      spaced(ctx, "4px");
+      ctx.fillStyle = MUTED;
+      ctx.textBaseline = "alphabetic";
+      ctx.textAlign = "left";
+      ctx.fillText("BOSTON UNIVERSITY", 80, 222);
+      ctx.textAlign = "right";
+      ctx.fillStyle = ROSE;
+      ctx.fillText("CLASS OF 2028", W - 80, 222);
+
+      const px = 80, py = 258, pw = W - 160, ph = 780;
+      ctx.save();
+      roundRect(ctx, px, py, pw, ph, 34);
+      ctx.clip();
+      ctx.fillStyle = "#f6eef2";
+      ctx.fillRect(px, py, pw, ph);
+      if (photo) {
+        const scale = Math.max(pw / photo.width, ph / photo.height);
+        const w = photo.width * scale, h = photo.height * scale;
+        ctx.drawImage(photo, px + (pw - w) / 2, py + (ph - h) * 0.3, w, h);
+      }
+      ctx.restore();
+
+      ctx.textAlign = "left";
+      spaced(ctx, "-3px");
+      ctx.fillStyle = INK;
+      ctx.font = "700 118px 'Space Grotesk'";
+      ctx.fillText("Elodie Tam", 74, 1172);
+
+      spaced(ctx, "0px");
+      ctx.font = "500 36px 'IBM Plex Mono'";
+      ctx.fillStyle = "#4f4757";
+      ctx.fillText("Computer Science + Economics", 80, 1236);
+      ctx.fillStyle = MUTED;
+      ctx.fillText("iOS · macOS · ML", 80, 1286);
+
+      const bar = ctx.createLinearGradient(0, 0, W, 0);
+      bar.addColorStop(0, ROSE);
+      bar.addColorStop(1, VIOLET);
+      ctx.fillStyle = bar;
+      ctx.fillRect(0, H - 76, W, 76);
+      return canvas.toDataURL("image/png");
+    };
+
+    const drawBack = () => {
+      const W = 1024, H = 1440;
+      const canvas = Object.assign(document.createElement("canvas"), { width: W, height: H });
+      const ctx = canvas.getContext("2d");
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#fde7ef");
+      bg.addColorStop(1, "#ece6ff");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = "rgba(31, 26, 36, 0.06)";
+      for (let y = 200; y < H; y += 34) {
+        for (let x = 24; x < W; x += 34) {
+          ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      const name = ctx.createLinearGradient(150, 0, 874, 0);
+      name.addColorStop(0, ROSE);
+      name.addColorStop(1, VIOLET);
+      ctx.fillStyle = name;
+      ctx.font = "700 140px 'Space Grotesk'";
+      spaced(ctx, "-4px");
+      ctx.fillText("Elodie Tam", W / 2, 760);
+      spaced(ctx, "3px");
+      ctx.font = "500 34px 'IBM Plex Mono'";
+      ctx.fillStyle = "#4f4757";
+      ctx.fillText("BUILDER OF COMPUESTO", W / 2, 850);
+      ctx.fillStyle = MUTED;
+      ctx.fillText("github.com/etam25", W / 2, 1290);
+      return canvas.toDataURL("image/png");
+    };
+
+    // The strap texture runs along the band; the component tiles it end to end.
+    const drawStrap = () => {
+      const ACROSS = 192;
+      const label = "ELODIE TAM  ✦  BU '28  ✦  ";
+      const probe = document.createElement("canvas").getContext("2d");
+      probe.font = "600 76px 'IBM Plex Mono'";
+      const tile = Math.ceil(probe.measureText(label).width);
+      const canvas = Object.assign(document.createElement("canvas"), { width: tile, height: ACROSS });
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#f9d3e0";
+      ctx.fillRect(0, 0, tile, ACROSS);
+      ctx.fillStyle = "rgba(214, 51, 108, 0.35)";
+      ctx.fillRect(0, 14, tile, 3);
+      ctx.fillRect(0, ACROSS - 17, tile, 3);
+      ctx.font = "600 76px 'IBM Plex Mono'";
+      ctx.fillStyle = ROSE;
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, 0, ACROSS / 2 + 4);
+      return canvas.toDataURL("image/png");
+    };
+
+    const start = async () => {
+      if (!stage) return;
+      try {
+        await Promise.race([
+          Promise.all([
+            document.fonts.load("700 118px 'Space Grotesk'"),
+            document.fonts.load("700 140px 'Space Grotesk'"),
+            document.fonts.load("500 36px 'IBM Plex Mono'"),
+            document.fonts.load("600 76px 'IBM Plex Mono'"),
+          ]),
+          new Promise((resolve) => setTimeout(resolve, 2500)),
+        ]);
+      } catch { /* draw with fallback fonts */ }
+
+      const photo = await loadImage(PHOTO);
+      const destroy = mountLanyard(stage.querySelector("[data-lanyard-mount]"), {
+        frontImage: drawFront(photo),
+        backImage: drawBack(),
+        strapImage: drawStrap(),
+        strapColor: "#f9d3e0",
+        cardColor: "#ffffff",
+        finish: "glossy",
+        metal: "silver",
+        size: 0.58,
+        strapLength: 0.45,
+        strapWidth: 0.7,
+        breeze: 0.4,
+      });
+      if (destroy) {
+        stage.classList.remove("is-fallback");
+        stage.classList.add("is-live");
+      } else {
+        stage.classList.add("is-fallback");
+      }
+    };
+
+    start();
+  </script>
+</body>
+</html>
